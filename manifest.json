@@ -17,22 +17,5 @@
     { "src": "icons/icon-384x384.png", "sizes": "384x384", "type": "image/png", "purpose": "maskable any" },
     { "src": "icons/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable any" }
   ],
-  "categories": ["education", "productivity"],
-  "screenshots": [],
-  "shortcuts": [
-    {
-      "name": "Flashcards",
-      "short_name": "Cards",
-      "description": "Study your flashcard decks",
-      "url": "/index.html#flashcards",
-      "icons": [{ "src": "icons/icon-96x96.png", "sizes": "96x96" }]
-    },
-    {
-      "name": "Study Timer",
-      "short_name": "Timer",
-      "description": "Start a Pomodoro session",
-      "url": "/index.html#timer",
-      "icons": [{ "src": "icons/icon-96x96.png", "sizes": "96x96" }]
-    }
-  ]
+  "categories": ["education", "productivity"]
 }

@@ -8,63 +8,42 @@
 <meta name="apple-mobile-web-app-title" content="StudyOS">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f0a500">
-<meta name="description" content="Your complete personal study app">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-152x152.png">
-<link rel="apple-touch-icon" sizes="72x72" href="icons/icon-72x72.png">
-<link rel="apple-touch-icon" sizes="96x96" href="icons/icon-96x96.png">
-<link rel="apple-touch-icon" sizes="128x128" href="icons/icon-128x128.png">
-<link rel="apple-touch-icon" sizes="144x144" href="icons/icon-144x144.png">
-<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152x152.png">
-<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192x192.png">
-<link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512x512.png">
 <title>StudyOS</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0d14;--surface:#13131f;--card:#1a1a2e;--border:#2a2a45;--gold:#f0a500;--gold2:#ffcc44;--text:#e8e8f4;--muted:#7878a0;--correct:#22c55e;--wrong:#ef4444;--blue:#3b82f6;--purple:#8b5cf6;--pink:#ec4899;--teal:#14b8a6;--orange:#f97316;--green:#22c55e;--safe-top:env(safe-area-inset-top);--safe-bottom:env(safe-area-inset-bottom);}
+:root{--bg:#0d0d14;--surface:#13131f;--card:#1a1a2e;--border:#2a2a45;--gold:#f0a500;--gold2:#ffcc44;--text:#e8e8f4;--muted:#7878a0;--correct:#22c55e;--wrong:#ef4444;--blue:#3b82f6;--purple:#8b5cf6;--pink:#ec4899;--teal:#14b8a6;--orange:#f97316;--green:#22c55e;}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;overflow:hidden;}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overscroll-behavior:none;}
 body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(240,165,0,.06) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(139,92,246,.06) 0%,transparent 50%);pointer-events:none;z-index:0;}
-
-/* ── LAYOUT ── */
 .app{display:flex;height:100vh;height:100dvh;position:relative;z-index:1;}
-
-/* Desktop sidebar */
-.sidebar{width:220px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:20px 0;flex-shrink:0;}
-.logo{padding:0 20px 24px;border-bottom:1px solid var(--border);margin-bottom:12px;}
+.sidebar{width:220px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:20px 0;flex-shrink:0;overflow-y:auto;}
+.logo{padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:12px;}
 .logo-text{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--gold);}
 .logo-sub{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
-.nav-item{display:flex;align-items:center;gap:10px;padding:11px 20px;cursor:pointer;transition:all .2s;font-size:13.5px;font-weight:500;color:var(--muted);border-left:3px solid transparent;user-select:none;}
+.nav-section{font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:2px;padding:8px 20px 4px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;transition:all .2s;font-size:13px;font-weight:500;color:var(--muted);border-left:3px solid transparent;user-select:none;}
 .nav-item:hover{color:var(--text);background:rgba(255,255,255,.03);}
 .nav-item.active{color:var(--gold);border-left-color:var(--gold);background:rgba(240,165,0,.08);}
-.nav-icon{font-size:16px;width:20px;text-align:center;}
-.sidebar-footer{margin-top:auto;padding:16px 20px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);line-height:1.6;}
-
-/* Main content */
-.main{flex:1;overflow-y:auto;padding:28px;padding-bottom:calc(28px + var(--safe-bottom));}
+.nav-icon{font-size:15px;width:20px;text-align:center;}
+.sidebar-footer{margin-top:auto;padding:14px 20px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);line-height:1.6;}
+.main{flex:1;overflow-y:auto;padding:24px;padding-bottom:calc(24px + env(safe-area-inset-bottom));}
 .page{display:none;animation:fadeIn .3s ease;}
 .page.active{display:block;}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
-
-/* Mobile bottom nav */
-.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:8px 4px;padding-bottom:calc(8px + var(--safe-bottom));z-index:200;}
-.mobile-nav-items{display:flex;justify-content:space-around;}
-.mob-nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;cursor:pointer;border-radius:10px;transition:all .2s;font-size:10px;color:var(--muted);font-weight:600;flex:1;}
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:5px 2px;padding-bottom:calc(5px + env(safe-area-inset-bottom));z-index:200;overflow-x:auto;}
+.mobile-nav-items{display:flex;justify-content:space-around;min-width:max-content;width:100%;}
+.mob-nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px;cursor:pointer;font-size:8.5px;color:var(--muted);font-weight:600;flex-shrink:0;}
 .mob-nav-item.active{color:var(--gold);}
-.mob-nav-icon{font-size:20px;}
-
-/* Page header */
-.page-header{margin-bottom:22px;}
+.mob-nav-icon{font-size:17px;}
+.page-header{margin-bottom:20px;}
 .page-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:#fff;line-height:1.1;}
 .page-title span{color:var(--gold);}
-.page-sub{color:var(--muted);font-size:13px;margin-top:5px;}
-
-/* Cards */
+.page-sub{color:var(--muted);font-size:13px;margin-top:4px;}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;}
 .card-sm{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;}
-
-/* Buttons */
 .btn{padding:9px 20px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:6px;}
 .btn-gold{background:var(--gold);color:#0d0d14;}
 .btn-gold:hover{background:var(--gold2);}
@@ -73,74 +52,63 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .btn-danger{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:var(--wrong);}
 .btn-sm{padding:6px 12px;font-size:12px;border-radius:8px;}
 .btn-full{width:100%;justify-content:center;}
-
-/* Inputs */
 .input{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13.5px;width:100%;transition:border .2s;outline:none;-webkit-appearance:none;}
 .input:focus{border-color:var(--gold);}
 .input::placeholder{color:var(--muted);}
 textarea.input{resize:vertical;min-height:70px;}
-select.input{cursor:pointer;}
 .label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;display:block;}
 .form-group{margin-bottom:12px;}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .section-title{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;}
-
-/* Stats */
-.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px;}
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px;}
 .stat-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
 .stat-val{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold);}
 .stat-lbl{font-size:10px;color:var(--muted);margin-top:2px;font-weight:500;}
 
-/* ── FLASHCARDS ── */
-.deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:20px;}
+/* FLASHCARDS */
+.deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-bottom:20px;}
 .deck-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
 .deck-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent,var(--gold));}
 .deck-card:hover{border-color:var(--gold);}
 .deck-name{font-size:13px;font-weight:600;margin-bottom:5px;}
 .deck-count{font-size:11px;color:var(--muted);}
 .deck-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
-
-.flip-card-wrap{perspective:1200px;height:260px;margin-bottom:20px;cursor:pointer;}
+.flip-card-wrap{perspective:1200px;height:240px;margin-bottom:20px;cursor:pointer;}
 .flip-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1);}
 .flip-card.flipped{transform:rotateY(180deg);}
 .flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;border:1px solid var(--border);}
 .flip-front{background:linear-gradient(135deg,var(--card),#1e1e35);}
 .flip-back{background:linear-gradient(135deg,#1a2e1a,#1e3520);transform:rotateY(180deg);border-color:rgba(34,197,94,.3);}
 .flip-hint{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;}
-.flip-text{font-size:18px;font-weight:500;line-height:1.5;}
+.flip-text{font-size:17px;font-weight:500;line-height:1.5;}
 .flip-back .flip-text{color:#86efac;}
-.card-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:18px;}
+.card-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:16px;}
 .card-counter{font-size:13px;color:var(--muted);font-weight:500;}
 .rating-row{display:flex;gap:8px;justify-content:center;}
-.rating-btn{flex:1;padding:11px 8px;border-radius:10px;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;transition:all .2s;}
+.rating-btn{flex:1;padding:10px 8px;border-radius:10px;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;transition:all .2s;}
 .rate-hard{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:#fca5a5;}
 .rate-ok{background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.3);color:#fde68a;}
 .rate-easy{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:#86efac;}
 
-/* ── CALENDAR ── */
+/* CALENDAR */
 .cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
 .cal-month{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:16px;}
 .cal-day-name{text-align:center;font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;padding:6px 0;}
-.cal-day{min-height:54px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px;cursor:pointer;transition:all .2s;}
+.cal-day{min-height:50px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px;cursor:pointer;transition:all .2s;}
 .cal-day:hover{border-color:var(--gold);}
 .cal-day.today{border-color:var(--gold);background:rgba(240,165,0,.08);}
 .cal-day.other-month{opacity:.25;}
 .cal-day-num{font-size:11px;font-weight:600;margin-bottom:2px;}
 .cal-day.today .cal-day-num{color:var(--gold);}
-.cal-event-dot{font-size:8.5px;background:var(--gold);color:#0d0d14;border-radius:3px;padding:1px 4px;margin-bottom:1px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
-.cal-event-dot.blue{background:var(--blue);color:#fff;}
-.cal-event-dot.purple{background:var(--purple);color:#fff;}
-.cal-event-dot.pink{background:var(--pink);color:#fff;}
-.cal-event-dot.teal{background:var(--teal);color:#fff;}
+.cal-evt{font-size:8px;border-radius:3px;padding:1px 3px;margin-bottom:1px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:var(--gold);color:#0d0d14;}
+.cal-evt.blue{background:var(--blue);color:#fff;}.cal-evt.purple{background:var(--purple);color:#fff;}.cal-evt.pink{background:var(--pink);color:#fff;}.cal-evt.teal{background:var(--teal);color:#fff;}
 
-/* ── TODO ── */
-.todo-input-row{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
-.todo-row-inline{display:flex;gap:8px;}
+/* TODO */
 .todo-filters{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;}
 .filter-btn{padding:5px 12px;border-radius:100px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted);transition:all .2s;}
 .filter-btn.active{background:var(--gold);color:#0d0d14;border-color:var(--gold);}
-.todo-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:7px;}
+.todo-item{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:7px;}
 .todo-item.done{opacity:.5;}
 .todo-item.done .todo-text{text-decoration:line-through;color:var(--muted);}
 .todo-check{width:20px;height:20px;border-radius:6px;border:2px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;margin-top:1px;}
@@ -148,34 +116,31 @@ select.input{cursor:pointer;}
 .todo-text{flex:1;font-size:13px;}
 .todo-meta{font-size:11px;color:var(--muted);margin-top:2px;}
 .priority-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px;}
-.priority-high{background:#ef4444;}
-.priority-med{background:#f97316;}
-.priority-low{background:#22c55e;}
+.priority-high{background:#ef4444;}.priority-med{background:#f97316;}.priority-low{background:#22c55e;}
 
-/* ── TIMER ── */
-.timer-center{display:flex;flex-direction:column;align-items:center;padding:20px 0;}
-.timer-modes{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;justify-content:center;}
+/* TIMER */
+.timer-center{display:flex;flex-direction:column;align-items:center;padding:10px 0;}
+.timer-modes{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;justify-content:center;}
 .mode-btn{padding:7px 14px;border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted);transition:all .2s;}
 .mode-btn.active{background:var(--gold);color:#0d0d14;border-color:var(--gold);}
-.timer-ring-wrap{position:relative;width:220px;height:220px;margin-bottom:28px;}
+.timer-ring-wrap{position:relative;width:200px;height:200px;margin-bottom:22px;}
 .timer-svg{transform:rotate(-90deg);}
 .timer-track{fill:none;stroke:var(--border);stroke-width:10;}
 .timer-progress{fill:none;stroke:var(--gold);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1s linear;}
 .timer-display{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
-.timer-time{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;color:#fff;line-height:1;}
-.timer-label{font-size:11px;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:2px;}
+.timer-time{font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:#fff;line-height:1;}
+.timer-label{font-size:10px;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:2px;}
 .timer-controls{display:flex;gap:10px;}
-.timer-btn{width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;font-size:18px;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.timer-btn{width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;font-size:17px;transition:all .2s;display:flex;align-items:center;justify-content:center;}
 .timer-play{background:var(--gold);color:#0d0d14;}
-.timer-play:hover{background:var(--gold2);}
 .timer-reset{background:var(--card);border:1px solid var(--border);color:var(--muted);}
-.pom-dots{display:flex;gap:6px;margin-top:20px;}
+.pom-dots{display:flex;gap:6px;margin-top:16px;}
 .pom-dot{width:10px;height:10px;border-radius:50%;background:var(--border);transition:all .3s;}
 .pom-dot.done{background:var(--gold);}
 
-/* ── NOTES ── */
-.notes-list-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px;max-height:200px;overflow-y:auto;}
-.note-item{padding:9px 10px;border-radius:8px;cursor:pointer;transition:all .2s;margin-bottom:3px;border:1px solid transparent;}
+/* NOTES */
+.notes-list-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;max-height:160px;overflow-y:auto;}
+.note-item{padding:8px 10px;border-radius:8px;cursor:pointer;transition:all .2s;margin-bottom:3px;border:1px solid transparent;}
 .note-item:hover{background:rgba(255,255,255,.04);}
 .note-item.active{background:rgba(240,165,0,.1);border-color:rgba(240,165,0,.3);}
 .note-item-title{font-size:12px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
@@ -183,52 +148,87 @@ select.input{cursor:pointer;}
 .note-editor-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;}
 .note-title-input{background:transparent;border:none;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;outline:none;width:100%;margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:10px;}
 .note-title-input::placeholder{color:var(--muted);}
-.note-body{background:transparent;border:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13.5px;line-height:1.8;outline:none;width:100%;resize:none;min-height:300px;}
+.note-body{background:transparent;border:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13.5px;line-height:1.8;outline:none;width:100%;resize:none;min-height:260px;}
 .note-body::placeholder{color:var(--muted);}
 .note-toolbar{display:flex;gap:6px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border);}
 
-/* ── GRADES ── */
-.grade-row-item{display:grid;grid-template-columns:1fr 80px 80px 36px;gap:8px;align-items:center;margin-bottom:8px;}
+/* GRADES */
+.grade-row-item{display:grid;grid-template-columns:1fr 75px 75px 34px;gap:8px;align-items:center;margin-bottom:8px;}
 .grade-result-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;margin-top:16px;}
 .grade-letter{font-family:'Playfair Display',serif;font-size:56px;font-weight:900;line-height:1;}
 .grade-pct{font-size:18px;color:var(--muted);margin-top:4px;}
 
-/* ── MODAL ── */
+/* AP HUB */
+.ap-subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:20px;}
+.ap-subject-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.ap-subject-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.ap-subject-card:hover{transform:translateY(-2px);border-color:rgba(240,165,0,.4);}
+.ap-subject-name{font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:4px;line-height:1.3;}
+.ap-subject-meta{font-size:10px;color:var(--muted);}
+.ap-category-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin:16px 0 10px;}
+
+/* AP QUIZ */
+.ap-quiz-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.ap-progress-bar{background:var(--border);border-radius:100px;height:5px;margin-bottom:8px;overflow:hidden;}
+.ap-progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:100px;transition:width .4s ease;}
+.ap-q-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:14px;}
+.ap-q-num{display:inline-block;background:rgba(240,165,0,.15);border:1px solid rgba(240,165,0,.3);color:var(--gold);font-size:11px;font-weight:600;padding:3px 10px;border-radius:6px;margin-bottom:12px;}
+.ap-q-text{font-size:15px;line-height:1.65;color:var(--text);margin-bottom:18px;}
+.ap-options{display:flex;flex-direction:column;gap:8px;}
+.ap-option{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:10px;border:1px solid var(--border);cursor:pointer;transition:all .2s;background:transparent;text-align:left;width:100%;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13.5px;line-height:1.5;}
+.ap-option:hover:not(:disabled){border-color:var(--gold);background:rgba(240,165,0,.06);}
+.ap-opt-letter{min-width:24px;height:24px;border-radius:6px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--muted);flex-shrink:0;margin-top:1px;}
+.ap-option.correct{border-color:var(--correct);background:rgba(34,197,94,.1);}
+.ap-option.correct .ap-opt-letter{background:var(--correct);color:#fff;}
+.ap-option.wrong{border-color:var(--wrong);background:rgba(239,68,68,.1);}
+.ap-option.wrong .ap-opt-letter{background:var(--wrong);color:#fff;}
+.ap-option:disabled{cursor:default;}
+.ap-explanation{margin-top:14px;padding:14px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.25);border-radius:10px;font-size:13px;line-height:1.6;color:#c4b5fd;display:none;}
+.ap-explanation.show{display:block;}
+.ai-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(240,165,0,.1);border:1px solid rgba(240,165,0,.3);color:var(--gold);font-size:10px;font-weight:600;padding:3px 10px;border-radius:100px;margin-bottom:14px;}
+.ai-upgrade-box{background:rgba(240,165,0,.06);border:1px solid rgba(240,165,0,.2);border-radius:12px;padding:16px;margin-top:16px;text-align:center;}
+.ai-upgrade-title{font-size:13px;font-weight:600;color:var(--gold);margin-bottom:6px;}
+.ai-upgrade-sub{font-size:11px;color:var(--muted);line-height:1.6;}
+
+/* MODAL */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px);}
 .modal-overlay.show{display:flex;}
-.modal{background:var(--card);border:1px solid var(--border);border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:500px;animation:slideModal .3s ease;}
-@keyframes slideModal{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:500px;animation:slideUp .3s ease;}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
 .modal-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:18px;}
 .modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;}
 .color-picker{display:flex;gap:8px;margin-top:6px;}
 .color-dot{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .2s;}
 .color-dot.selected{border-color:white;transform:scale(1.15);}
 
-/* ── TOAST ── */
-.toast{position:fixed;bottom:calc(80px + var(--safe-bottom));left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--gold);color:var(--gold);padding:10px 20px;border-radius:100px;font-size:13px;font-weight:600;z-index:2000;white-space:nowrap;display:none;animation:toastIn .3s ease;}
+/* TOAST */
+.toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--gold);color:var(--gold);padding:10px 20px;border-radius:100px;font-size:13px;font-weight:600;z-index:2000;white-space:nowrap;display:none;}
+.toast.show{display:block;animation:toastIn .3s ease;}
 @keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(10px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
-.toast.show{display:block;}
 
-/* ── INSTALL BANNER ── */
-.install-banner{background:rgba(240,165,0,.1);border:1px solid rgba(240,165,0,.3);border-radius:12px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
-.install-text{font-size:13px;font-weight:500;color:var(--gold);}
-.install-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+/* AI CHAT */
+.ai-chat-area{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;height:300px;overflow-y:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:12px;}
+.ai-msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.6;}
+.ai-msg.user{background:var(--gold);color:#0d0d14;margin-left:auto;border-radius:12px 12px 4px 12px;}
+.ai-msg.bot{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:12px 12px 12px 4px;}
+.ai-input-row{display:flex;gap:8px;}
+.ai-thinking{display:flex;gap:4px;align-items:center;padding:10px 14px;}
+.ai-thinking span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bounce .8s infinite;}
+.ai-thinking span:nth-child(2){animation-delay:.15s;}
+.ai-thinking span:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
 
-/* ── RESPONSIVE ── */
 @media(max-width:640px){
   .sidebar{display:none;}
   .mobile-nav{display:block;}
-  .main{padding:16px;padding-bottom:calc(80px + var(--safe-bottom));}
-  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .main{padding:14px;padding-bottom:calc(72px + env(safe-area-inset-bottom));}
   .form-row{grid-template-columns:1fr;}
-  .toast{bottom:calc(90px + var(--safe-bottom));}
+  .toast{bottom:calc(82px + env(safe-area-inset-bottom));}
 }
 @media(min-width:641px){
   .mobile-nav{display:none;}
   .stat-row{grid-template-columns:repeat(4,1fr);}
 }
-
-/* Scrollbar */
 ::-webkit-scrollbar{width:4px;}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
@@ -237,31 +237,28 @@ select.input{cursor:pointer;}
 <body>
 <div class="app">
 
-<!-- Desktop Sidebar -->
+<!-- SIDEBAR -->
 <nav class="sidebar">
-  <div class="logo">
-    <div class="logo-text">StudyOS</div>
-    <div class="logo-sub">Study Hub</div>
-  </div>
+  <div class="logo"><div class="logo-text">StudyOS</div><div class="logo-sub">Study Hub</div></div>
+  <div class="nav-section">Study Tools</div>
   <div class="nav-item active" onclick="showPage('dashboard',this)"><span class="nav-icon">🏠</span><span>Dashboard</span></div>
   <div class="nav-item" onclick="showPage('flashcards',this)"><span class="nav-icon">🃏</span><span>Flashcards</span></div>
-  <div class="nav-item" onclick="showPage('calendar',this)"><span class="nav-icon">📅</span><span>Calendar</span></div>
-  <div class="nav-item" onclick="showPage('todo',this)"><span class="nav-icon">✅</span><span>To-Do</span></div>
-  <div class="nav-item" onclick="showPage('timer',this)"><span class="nav-icon">⏱️</span><span>Timer</span></div>
+  <div class="nav-item" onclick="showPage('timer',this)"><span class="nav-icon">⏱️</span><span>Study Timer</span></div>
   <div class="nav-item" onclick="showPage('notes',this)"><span class="nav-icon">📝</span><span>Notes</span></div>
-  <div class="nav-item" onclick="showPage('grades',this)"><span class="nav-icon">📊</span><span>Grades</span></div>
-  <div class="sidebar-footer">StudyOS v1.0<br>All data saved locally</div>
+  <div class="nav-section">Organization</div>
+  <div class="nav-item" onclick="showPage('calendar',this)"><span class="nav-icon">📅</span><span>Calendar</span></div>
+  <div class="nav-item" onclick="showPage('todo',this)"><span class="nav-icon">✅</span><span>To-Do List</span></div>
+  <div class="nav-item" onclick="showPage('grades',this)"><span class="nav-icon">📊</span><span>Grade Calc</span></div>
+  <div class="nav-section">AP Exams</div>
+  <div class="nav-item" onclick="showPage('aphub',this)"><span class="nav-icon">🎓</span><span>AP Hub</span></div>
+  <div class="sidebar-footer">StudyOS v2.0<br>All data saved locally</div>
 </nav>
 
-<!-- Main -->
+<!-- MAIN -->
 <main class="main">
 
 <!-- DASHBOARD -->
 <div class="page active" id="page-dashboard">
-  <div id="install-banner" class="install-banner" style="display:none;">
-    <div><div class="install-text">📲 Install StudyOS</div><div class="install-sub">Add to home screen for the full app experience!</div></div>
-    <button class="btn btn-gold btn-sm" id="install-btn" onclick="installApp()">Install</button>
-  </div>
   <div class="page-header">
     <div class="page-title">Good <span id="greeting-time">Morning</span>! 👋</div>
     <div class="page-sub" id="today-date"></div>
@@ -272,32 +269,23 @@ select.input{cursor:pointer;}
     <div class="stat-box"><div class="stat-val" id="dash-events">0</div><div class="stat-lbl">Events</div></div>
     <div class="stat-box"><div class="stat-val" id="dash-notes">0</div><div class="stat-lbl">Notes</div></div>
   </div>
-  <div class="card" style="margin-bottom:12px;">
-    <div class="section-title">📋 Active Tasks</div>
-    <div id="dash-todo-list"><div style="color:var(--muted);font-size:13px;">No tasks yet!</div></div>
-  </div>
-  <div class="card" style="margin-bottom:12px;">
-    <div class="section-title">📅 Upcoming Events</div>
-    <div id="dash-events-list"><div style="color:var(--muted);font-size:13px;">No events yet!</div></div>
-  </div>
-  <div class="card">
-    <div class="section-title">💡 Study Tip</div>
-    <div id="study-tip" style="font-size:13px;color:var(--text);line-height:1.7;"></div>
-  </div>
+  <div class="card" style="margin-bottom:12px;"><div class="section-title">📋 Active Tasks</div><div id="dash-todo-list"><div style="color:var(--muted);font-size:13px;">No tasks yet!</div></div></div>
+  <div class="card" style="margin-bottom:12px;"><div class="section-title">📅 Upcoming Events</div><div id="dash-events-list"><div style="color:var(--muted);font-size:13px;">No events yet!</div></div></div>
+  <div class="card"><div class="section-title">💡 Study Tip</div><div id="study-tip" style="font-size:13px;line-height:1.7;"></div></div>
 </div>
 
 <!-- FLASHCARDS -->
 <div class="page" id="page-flashcards">
   <div id="fc-home">
     <div class="page-header" style="display:flex;justify-content:space-between;align-items:center;">
-      <div><div class="page-title">Flash<span>cards</span></div></div>
-      <button class="btn btn-gold btn-sm" onclick="showModal('modal-new-deck')">+ New</button>
+      <div class="page-title">Flash<span>cards</span></div>
+      <button class="btn btn-gold btn-sm" onclick="showModal('modal-new-deck')">+ New Deck</button>
     </div>
     <div class="deck-grid" id="deck-grid"></div>
     <div id="no-decks" style="text-align:center;padding:50px 20px;color:var(--muted);">
       <div style="font-size:40px;margin-bottom:12px;">🃏</div>
       <div style="font-size:15px;font-weight:600;margin-bottom:6px;">No decks yet</div>
-      <div style="font-size:12px;">Tap + New to create your first deck!</div>
+      <div style="font-size:12px;">Tap + New Deck to get started!</div>
     </div>
   </div>
   <div id="fc-study" style="display:none;">
@@ -332,8 +320,8 @@ select.input{cursor:pointer;}
     </div>
     <div class="card" style="margin-bottom:12px;">
       <div class="section-title" style="margin-bottom:12px;">Add Card</div>
-      <div class="form-group"><label class="label">Front</label><textarea class="input" id="new-card-front" placeholder="Term or question..."></textarea></div>
-      <div class="form-group"><label class="label">Back</label><textarea class="input" id="new-card-back" placeholder="Definition or answer..."></textarea></div>
+      <div class="form-group"><label class="label">Front (Term/Question)</label><textarea class="input" id="new-card-front" placeholder="Term or question..."></textarea></div>
+      <div class="form-group"><label class="label">Back (Answer/Definition)</label><textarea class="input" id="new-card-back" placeholder="Definition or answer..."></textarea></div>
       <button class="btn btn-gold" onclick="addCard()">+ Add Card</button>
     </div>
     <div id="cards-list"></div>
@@ -366,22 +354,17 @@ select.input{cursor:pointer;}
     </div>
     <button class="btn btn-gold btn-full" style="margin-top:4px;" onclick="addEvent()">+ Add Event</button>
   </div>
-  <div class="card">
-    <div class="section-title">Upcoming</div>
-    <div id="events-list"></div>
-  </div>
+  <div class="card"><div class="section-title">Upcoming Events</div><div id="events-list"></div></div>
 </div>
 
 <!-- TODO -->
 <div class="page" id="page-todo">
   <div class="page-header"><div class="page-title">To-Do <span>List</span></div></div>
   <div class="card" style="margin-bottom:12px;">
-    <div class="todo-input-row">
-      <input class="input" id="todo-input" placeholder="Add a task..." onkeydown="if(event.key==='Enter')addTodo()">
-      <div class="todo-row-inline">
-        <select class="input" id="todo-priority"><option value="high">🔴 High</option><option value="med" selected>🟠 Medium</option><option value="low">🟢 Low</option></select>
-        <input class="input" id="todo-subject" placeholder="Subject">
-      </div>
+    <div class="form-group"><label class="label">New Task</label><input class="input" id="todo-input" placeholder="Add a task..." onkeydown="if(event.key==='Enter')addTodo()"></div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <select class="input" id="todo-priority"><option value="high">🔴 High</option><option value="med" selected>🟠 Medium</option><option value="low">🟢 Low</option></select>
+      <input class="input" id="todo-subject" placeholder="Subject">
     </div>
     <button class="btn btn-gold" onclick="addTodo()">+ Add Task</button>
   </div>
@@ -404,14 +387,14 @@ select.input{cursor:pointer;}
       <button class="mode-btn" onclick="setTimerMode('long',this)">🛋️ 15m</button>
       <button class="mode-btn" onclick="setTimerMode('custom',this)">⚙️ Custom</button>
     </div>
-    <div id="custom-time" style="display:none;margin-bottom:14px;display:none;">
+    <div id="custom-time" style="display:none;margin-bottom:14px;">
       <input class="input" id="custom-minutes" type="number" value="30" style="width:100px;text-align:center;display:inline-block;">
       <button class="btn btn-ghost btn-sm" onclick="applyCustomTime()" style="margin-left:6px;">Set</button>
     </div>
     <div class="timer-ring-wrap">
-      <svg class="timer-svg" width="220" height="220" viewBox="0 0 220 220">
-        <circle class="timer-track" cx="110" cy="110" r="100"/>
-        <circle class="timer-progress" id="timer-ring" cx="110" cy="110" r="100"/>
+      <svg class="timer-svg" width="200" height="200" viewBox="0 0 200 200">
+        <circle class="timer-track" cx="100" cy="100" r="90"/>
+        <circle class="timer-progress" id="timer-ring" cx="100" cy="100" r="90"/>
       </svg>
       <div class="timer-display">
         <div class="timer-time" id="timer-display">25:00</div>
@@ -423,18 +406,16 @@ select.input{cursor:pointer;}
       <button class="timer-btn timer-play" id="timer-play-btn" onclick="toggleTimer()">▶</button>
       <button class="timer-btn timer-reset" onclick="skipTimer()">⏭</button>
     </div>
-    <div class="pom-dots" id="pom-count">
-      <div class="pom-dot"></div><div class="pom-dot"></div><div class="pom-dot"></div><div class="pom-dot"></div>
-    </div>
-    <div style="margin-top:16px;font-size:12px;color:var(--muted);">Sessions: <span id="sessions-done" style="color:var(--gold);font-weight:600;">0</span></div>
+    <div class="pom-dots" id="pom-count"><div class="pom-dot"></div><div class="pom-dot"></div><div class="pom-dot"></div><div class="pom-dot"></div></div>
+    <div style="margin-top:14px;font-size:12px;color:var(--muted);">Sessions completed: <span id="sessions-done" style="color:var(--gold);font-weight:600;">0</span></div>
   </div>
 </div>
 
 <!-- NOTES -->
 <div class="page" id="page-notes">
   <div class="page-header" style="display:flex;justify-content:space-between;align-items:center;">
-    <div><div class="page-title">My <span>Notes</span></div></div>
-    <button class="btn btn-gold btn-sm" onclick="newNote()">+ New</button>
+    <div class="page-title">My <span>Notes</span></div>
+    <button class="btn btn-gold btn-sm" onclick="newNote()">+ New Note</button>
   </div>
   <input class="input" placeholder="Search notes..." style="margin-bottom:10px;" oninput="searchNotes(this.value)">
   <div class="notes-list-wrap"><div id="notes-list"><div style="color:var(--muted);font-size:12px;">No notes yet.</div></div></div>
@@ -444,13 +425,13 @@ select.input{cursor:pointer;}
       <button class="btn btn-danger btn-sm" onclick="deleteNote()">🗑 Delete</button>
     </div>
     <input class="note-title-input" id="note-title" placeholder="Note title...">
-    <textarea class="note-body" id="note-body" placeholder="Write your notes here...&#10;&#10;• Use bullet points&#10;• Summarize key concepts&#10;• Write definitions in your own words"></textarea>
+    <textarea class="note-body" id="note-body" placeholder="Write your notes here...&#10;&#10;Tips:&#10;• Use bullet points for key facts&#10;• Summarize each section in one sentence&#10;• Write definitions in your own words"></textarea>
   </div>
 </div>
 
 <!-- GRADES -->
 <div class="page" id="page-grades">
-  <div class="page-header"><div class="page-title">Grade <span>Calc</span></div></div>
+  <div class="page-header"><div class="page-title">Grade <span>Calculator</span></div></div>
   <div class="card" style="margin-bottom:12px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
       <div class="section-title" style="margin:0;">Assignments</div>
@@ -475,23 +456,104 @@ select.input{cursor:pointer;}
   </div>
 </div>
 
+<!-- AP HUB -->
+<div class="page" id="page-aphub">
+  <div id="ap-home">
+    <div class="page-header">
+      <div class="page-title">AP <span>Hub</span></div>
+      <div class="page-sub">Practice tests for every AP exam — based on real College Board syllabi.</div>
+    </div>
+
+    <!-- AI upgrade box -->
+    <div class="ai-upgrade-box" id="ai-upgrade-box">
+      <div class="ai-upgrade-title">🤖 AI Tutor Available</div>
+      <div class="ai-upgrade-sub">Add your Anthropic API key to unlock an AI tutor that generates unlimited custom questions, explains concepts, and chats with you about any AP subject.<br><br>
+      <strong style="color:var(--gold);">To enable:</strong> Open index.html, find <code style="background:var(--surface);padding:2px 6px;border-radius:4px;font-size:10px;">const ANTHROPIC_API_KEY = ''</code> and paste your key.</div>
+    </div>
+
+    <div class="ap-category-title">📚 History & Social Studies</div>
+    <div class="ap-subject-grid" id="grid-history"></div>
+    <div class="ap-category-title">🔬 Sciences</div>
+    <div class="ap-subject-grid" id="grid-science"></div>
+    <div class="ap-category-title">➗ Math & Computer Science</div>
+    <div class="ap-subject-grid" id="grid-math"></div>
+    <div class="ap-category-title">✍️ English & Arts</div>
+    <div class="ap-subject-grid" id="grid-english"></div>
+    <div class="ap-category-title">🌍 World Languages</div>
+    <div class="ap-subject-grid" id="grid-language"></div>
+  </div>
+
+  <!-- AP Quiz View -->
+  <div id="ap-quiz-view" style="display:none;">
+    <div class="ap-quiz-header">
+      <button class="btn btn-ghost btn-sm" onclick="exitAPQuiz()">← Back</button>
+      <div style="flex:1;">
+        <div class="page-title" style="font-size:18px;" id="ap-quiz-title"></div>
+        <div class="page-sub" id="ap-quiz-subtitle"></div>
+      </div>
+      <button class="btn btn-gold btn-sm" onclick="newAPQuiz()">New Quiz</button>
+    </div>
+    <div class="ap-progress-bar"><div class="ap-progress-fill" id="ap-progress-fill" style="width:0%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:16px;">
+      <span id="ap-q-counter">Question 1 of 10</span>
+      <span id="ap-score-live">Score: 0</span>
+    </div>
+    <div id="ap-questions-container"></div>
+    <div style="display:flex;justify-content:space-between;margin-top:16px;">
+      <button class="btn btn-ghost btn-sm" id="ap-prev-btn" onclick="apNavigate(-1)">← Prev</button>
+      <button class="btn btn-gold btn-sm" id="ap-next-btn" onclick="apNavigate(1)" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- AP AI Chat View -->
+  <div id="ap-chat-view" style="display:none;">
+    <div class="ap-quiz-header">
+      <button class="btn btn-ghost btn-sm" onclick="exitAPChat()">← Back</button>
+      <div><div class="page-title" style="font-size:18px;" id="ap-chat-title"></div><div class="page-sub">AI Tutor</div></div>
+    </div>
+    <div class="ai-badge">🤖 AI Powered</div>
+    <div class="ai-chat-area" id="ai-chat-area"></div>
+    <div class="ai-input-row">
+      <input class="input" id="ai-chat-input" placeholder="Ask anything about this AP..." onkeydown="if(event.key==='Enter')sendAIMessage()">
+      <button class="btn btn-gold" onclick="sendAIMessage()">Send</button>
+    </div>
+  </div>
+
+  <!-- AP Results -->
+  <div id="ap-results-view" style="display:none;">
+    <div style="text-align:center;padding:20px 0;">
+      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#fff;margin-bottom:6px;">Quiz Complete! 🎉</div>
+      <div class="grade-result-box">
+        <div class="grade-letter" id="ap-final-score" style="font-size:52px;"></div>
+        <div class="grade-pct" id="ap-final-pct"></div>
+        <div style="margin-top:10px;font-size:12px;color:var(--muted);" id="ap-final-breakdown"></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;">
+        <button class="btn btn-ghost" onclick="exitAPQuiz()">← Back to AP Hub</button>
+        <button class="btn btn-gold" onclick="newAPQuiz()">Try Again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 </main>
 
-<!-- Mobile Bottom Nav -->
+<!-- Mobile Nav -->
 <nav class="mobile-nav">
   <div class="mobile-nav-items">
     <div class="mob-nav-item active" onclick="showPage('dashboard',this)"><span class="mob-nav-icon">🏠</span>Home</div>
     <div class="mob-nav-item" onclick="showPage('flashcards',this)"><span class="mob-nav-icon">🃏</span>Cards</div>
-    <div class="mob-nav-item" onclick="showPage('calendar',this)"><span class="mob-nav-icon">📅</span>Calendar</div>
+    <div class="mob-nav-item" onclick="showPage('calendar',this)"><span class="mob-nav-icon">📅</span>Cal</div>
     <div class="mob-nav-item" onclick="showPage('todo',this)"><span class="mob-nav-icon">✅</span>Tasks</div>
     <div class="mob-nav-item" onclick="showPage('timer',this)"><span class="mob-nav-icon">⏱️</span>Timer</div>
     <div class="mob-nav-item" onclick="showPage('notes',this)"><span class="mob-nav-icon">📝</span>Notes</div>
     <div class="mob-nav-item" onclick="showPage('grades',this)"><span class="mob-nav-icon">📊</span>Grades</div>
+    <div class="mob-nav-item" onclick="showPage('aphub',this)"><span class="mob-nav-icon">🎓</span>AP Hub</div>
   </div>
 </nav>
 </div>
 
-<!-- Modals -->
+<!-- MODALS -->
 <div class="modal-overlay" id="modal-new-deck">
   <div class="modal">
     <div class="modal-title">Create New Deck</div>
@@ -509,7 +571,7 @@ select.input{cursor:pointer;}
     </div>
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="closeModal('modal-new-deck')">Cancel</button>
-      <button class="btn btn-gold" onclick="createDeck()">Create</button>
+      <button class="btn btn-gold" onclick="createDeck()">Create Deck</button>
     </div>
   </div>
 </div>
@@ -517,24 +579,18 @@ select.input{cursor:pointer;}
 <div class="toast" id="toast"></div>
 
 <script>
+// ★ TO ENABLE AI: Paste your Anthropic API key here ★
+const ANTHROPIC_API_KEY = '';
+const AI_ENABLED = ANTHROPIC_API_KEY.length > 0;
+
 // ── STATE ──────────────────────────────────────────────────
-let S = JSON.parse(localStorage.getItem('studyos_v2')||'{}');
+let S = JSON.parse(localStorage.getItem('studyos_v3') || '{}');
 if(!S.decks)S.decks=[];
 if(!S.events)S.events=[];
 if(!S.todos)S.todos=[];
 if(!S.notes)S.notes=[];
 if(!S.grades)S.grades=[];
-const save=()=>localStorage.setItem('studyos_v2',JSON.stringify(S));
-
-// ── NAVIGATION ─────────────────────────────────────────────
-function showPage(id,el){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav-item,.mob-nav-item').forEach(n=>n.classList.remove('active'));
-  document.getElementById('page-'+id).classList.add('active');
-  if(el)el.classList.add('active');
-  const handlers={dashboard:updateDashboard,flashcards:renderDecks,calendar:renderCalendar,todo:renderTodos,notes:renderNotesList,grades:renderGrades};
-  if(handlers[id])handlers[id]();
-}
+const save = () => localStorage.setItem('studyos_v3', JSON.stringify(S));
 
 // ── UTILS ──────────────────────────────────────────────────
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
@@ -542,9 +598,18 @@ function showModal(id){document.getElementById(id).classList.add('show');}
 function closeModal(id){document.getElementById(id).classList.remove('show');}
 document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show');}));
 
-// ── DASHBOARD ─────────────────────────────────────────────
-const tips=['Use active recall — test yourself instead of re-reading notes. 2x more effective!','Pomodoro technique: 25 min focus, 5 min break. Repeat 4 times, then a long break.','Study the hardest material FIRST when your brain is freshest.','Get 8 hours of sleep the night before a test — sleep consolidates memories.','Teach the concept out loud. If you can explain it simply, you truly know it.','Space your studying over multiple days — spaced repetition beats cramming every time.','For AP exams: always eliminate the 2 obviously wrong answers first.','Write definitions in YOUR OWN words — don\'t just copy them down.'];
+// ── NAVIGATION ─────────────────────────────────────────────
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item,.mob-nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(el)el.classList.add('active');
+  const h={dashboard:updateDashboard,flashcards:renderDecks,calendar:renderCalendar,todo:renderTodos,notes:renderNotesList,grades:renderGrades,aphub:renderAPHub};
+  if(h[id])h[id]();
+}
 
+// ── DASHBOARD ─────────────────────────────────────────────
+const tips=['Use active recall — test yourself instead of re-reading. 2x more effective!','Pomodoro: 25 min focus, 5 min break. Repeat 4x, then a long break.','Study hardest material FIRST when your brain is freshest.','Get 8 hours sleep before a test — sleep consolidates memories.','Teach the concept out loud. If you can explain it simply, you know it.','Space your studying over multiple days — beats cramming every time.','For AP exams: eliminate the 2 obviously wrong answers first.','Write definitions in YOUR OWN words — don\'t just copy.','The AP exam rewards understanding over memorization.','Make connections between topics — geographers love synthesis questions.'];
 function updateDashboard(){
   const h=new Date().getHours();
   document.getElementById('greeting-time').textContent=h<12?'Morning':h<17?'Afternoon':'Evening';
@@ -554,92 +619,32 @@ function updateDashboard(){
   const now=new Date();
   document.getElementById('dash-events').textContent=S.events.filter(e=>{const d=new Date(e.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();}).length;
   document.getElementById('dash-notes').textContent=S.notes.length;
-  const tl=document.getElementById('dash-todo-list');
   const active=S.todos.filter(t=>!t.done).slice(0,4);
-  tl.innerHTML=active.length?active.map(t=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);"><div class="priority-dot priority-${t.priority}"></div><div style="font-size:12.5px;flex:1;">${t.text}</div>${t.subject?`<span style="font-size:10px;color:var(--muted);">${t.subject}</span>`:''}</div>`).join(''):'<div style="color:var(--muted);font-size:12px;">All caught up! 🎉</div>';
-  const el=document.getElementById('dash-events-list');
+  document.getElementById('dash-todo-list').innerHTML=active.length?active.map(t=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);"><div class="priority-dot priority-${t.priority}"></div><div style="font-size:12.5px;flex:1;">${t.text}</div>${t.subject?`<span style="font-size:10px;color:var(--muted);">${t.subject}</span>`:''}</div>`).join(''):'<div style="color:var(--muted);font-size:12px;">All caught up! 🎉</div>';
   const upcoming=S.events.filter(e=>new Date(e.date)>=new Date()).sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(0,4);
-  el.innerHTML=upcoming.length?upcoming.map(e=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);"><div style="width:7px;height:7px;border-radius:50%;background:var(--${e.color});flex-shrink:0;"></div><div style="font-size:12.5px;flex:1;">${e.name}</div><div style="font-size:10px;color:var(--muted);">${new Date(e.date+'T00:00:00').toLocaleDateString('en',{month:'short',day:'numeric'})}</div></div>`).join(''):'<div style="color:var(--muted);font-size:12px;">No upcoming events.</div>';
+  document.getElementById('dash-events-list').innerHTML=upcoming.length?upcoming.map(e=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);"><div style="width:7px;height:7px;border-radius:50%;background:var(--${e.color});flex-shrink:0;"></div><div style="font-size:12.5px;flex:1;">${e.name}</div><div style="font-size:10px;color:var(--muted);">${new Date(e.date+'T00:00:00').toLocaleDateString('en',{month:'short',day:'numeric'})}</div></div>`).join(''):'<div style="color:var(--muted);font-size:12px;">No upcoming events.</div>';
   document.getElementById('study-tip').textContent=tips[Math.floor(Math.random()*tips.length)];
 }
 
-// ── FLASHCARDS ─────────────────────────────────────────────
+// ── FLASHCARDS ────────────────────────────────────────────
 let curDeck=null,curCard=0,selColor='gold';
-
 function selectColor(el){document.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('selected'));el.classList.add('selected');selColor=el.dataset.color;}
-
-function createDeck(){
-  const name=document.getElementById('new-deck-name').value.trim();
-  if(!name)return toast('Enter a deck name!');
-  S.decks.push({id:Date.now(),name,color:selColor,cards:[]});
-  save();closeModal('modal-new-deck');
-  document.getElementById('new-deck-name').value='';
-  renderDecks();toast('Deck created! ✨');
-}
-
-function renderDecks(){
-  const grid=document.getElementById('deck-grid');
-  const empty=document.getElementById('no-decks');
-  if(!S.decks.length){grid.innerHTML='';empty.style.display='block';return;}
-  empty.style.display='none';
-  grid.innerHTML=S.decks.map((d,i)=>`<div class="deck-card" style="--accent:var(--${d.color});"><div class="deck-name">${d.name}</div><div class="deck-count">${d.cards.length} card${d.cards.length!==1?'s':''}</div><div class="deck-actions"><button class="btn btn-gold btn-sm" onclick="startStudy(${i})" ${d.cards.length===0?'disabled':''}>Study</button><button class="btn btn-ghost btn-sm" onclick="openEdit(${i})">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteDeck(${i})">🗑</button></div></div>`).join('');
-}
-
+function createDeck(){const name=document.getElementById('new-deck-name').value.trim();if(!name)return toast('Enter a deck name!');S.decks.push({id:Date.now(),name,color:selColor,cards:[]});save();closeModal('modal-new-deck');document.getElementById('new-deck-name').value='';renderDecks();toast('Deck created! ✨');}
+function renderDecks(){const grid=document.getElementById('deck-grid');const empty=document.getElementById('no-decks');if(!S.decks.length){grid.innerHTML='';empty.style.display='block';return;}empty.style.display='none';grid.innerHTML=S.decks.map((d,i)=>`<div class="deck-card" style="--accent:var(--${d.color});"><div class="deck-name">${d.name}</div><div class="deck-count">${d.cards.length} card${d.cards.length!==1?'s':''}</div><div class="deck-actions"><button class="btn btn-gold btn-sm" onclick="startStudy(${i})" ${!d.cards.length?'disabled':''}>Study</button><button class="btn btn-ghost btn-sm" onclick="openEdit(${i})">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteDeck(${i})">🗑</button></div></div>`).join('');}
 function deleteDeck(i){if(!confirm('Delete deck?'))return;S.decks.splice(i,1);save();renderDecks();toast('Deleted.');}
-
-function openEdit(i){
-  curDeck=i;
-  document.getElementById('fc-home').style.display='none';
-  document.getElementById('fc-edit').style.display='block';
-  document.getElementById('edit-deck-title').textContent=S.decks[i].name;
-  renderCardsList();
-}
+function openEdit(i){curDeck=i;document.getElementById('fc-home').style.display='none';document.getElementById('fc-edit').style.display='block';document.getElementById('edit-deck-title').textContent=S.decks[i].name;renderCardsList();}
 function exitEdit(){document.getElementById('fc-home').style.display='block';document.getElementById('fc-edit').style.display='none';renderDecks();}
-
-function addCard(){
-  const f=document.getElementById('new-card-front').value.trim();
-  const b=document.getElementById('new-card-back').value.trim();
-  if(!f||!b)return toast('Fill in both sides!');
-  S.decks[curDeck].cards.push({front:f,back:b});save();
-  document.getElementById('new-card-front').value='';
-  document.getElementById('new-card-back').value='';
-  renderCardsList();toast('Card added!');
-}
-
-function renderCardsList(){
-  const cards=S.decks[curDeck].cards;
-  document.getElementById('cards-list').innerHTML=cards.length?cards.map((c,i)=>`<div class="card-sm" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;"><div style="flex:1;"><div style="font-size:12px;font-weight:600;">${c.front}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">${c.back}</div></div><button class="btn btn-danger btn-sm" onclick="deleteCard(${i})">×</button></div>`).join(''):'<div style="color:var(--muted);font-size:12px;text-align:center;padding:16px;">No cards yet!</div>';
-}
-
+function addCard(){const f=document.getElementById('new-card-front').value.trim();const b=document.getElementById('new-card-back').value.trim();if(!f||!b)return toast('Fill in both sides!');S.decks[curDeck].cards.push({front:f,back:b});save();document.getElementById('new-card-front').value='';document.getElementById('new-card-back').value='';renderCardsList();toast('Card added!');}
+function renderCardsList(){const cards=S.decks[curDeck].cards;document.getElementById('cards-list').innerHTML=cards.length?cards.map((c,i)=>`<div class="card-sm" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;"><div style="flex:1;"><div style="font-size:12px;font-weight:600;">${c.front}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">${c.back}</div></div><button class="btn btn-danger btn-sm" onclick="deleteCard(${i})">×</button></div>`).join(''):'<div style="color:var(--muted);font-size:12px;text-align:center;padding:16px;">No cards yet!</div>';}
 function deleteCard(i){S.decks[curDeck].cards.splice(i,1);save();renderCardsList();}
-
-function startStudy(i){
-  curDeck=i;curCard=0;
-  document.getElementById('fc-home').style.display='none';
-  document.getElementById('fc-study').style.display='block';
-  document.getElementById('study-deck-title').textContent=S.decks[i].name;
-  showCard();
-}
-function exitStudy(){
-  document.getElementById('fc-home').style.display='block';
-  document.getElementById('fc-study').style.display='none';
-  document.getElementById('flip-card').classList.remove('flipped');
-  document.getElementById('rating-section').style.display='none';
-}
-function showCard(){
-  const deck=S.decks[curDeck];const card=deck.cards[curCard];
-  document.getElementById('card-front-text').textContent=card.front;
-  document.getElementById('card-back-text').textContent=card.back;
-  document.getElementById('card-counter').textContent=`${curCard+1} / ${deck.cards.length}`;
-  document.getElementById('study-prog').textContent=`Card ${curCard+1} of ${deck.cards.length}`;
-  document.getElementById('flip-card').classList.remove('flipped');
-  document.getElementById('rating-section').style.display='none';
-}
+function startStudy(i){curDeck=i;curCard=0;document.getElementById('fc-home').style.display='none';document.getElementById('fc-study').style.display='block';document.getElementById('study-deck-title').textContent=S.decks[i].name;showCard();}
+function exitStudy(){document.getElementById('fc-home').style.display='block';document.getElementById('fc-study').style.display='none';document.getElementById('flip-card').classList.remove('flipped');document.getElementById('rating-section').style.display='none';}
+function showCard(){const deck=S.decks[curDeck];const card=deck.cards[curCard];document.getElementById('card-front-text').textContent=card.front;document.getElementById('card-back-text').textContent=card.back;document.getElementById('card-counter').textContent=`${curCard+1} / ${deck.cards.length}`;document.getElementById('study-prog').textContent=`Card ${curCard+1} of ${deck.cards.length}`;document.getElementById('flip-card').classList.remove('flipped');document.getElementById('rating-section').style.display='none';}
 function flipCard(){document.getElementById('flip-card').classList.toggle('flipped');document.getElementById('rating-section').style.display='block';}
 function nextCard(){const deck=S.decks[curDeck];if(curCard<deck.cards.length-1){curCard++;showCard();}else{toast('🎉 Deck complete!');exitStudy();}}
 function prevCard(){if(curCard>0){curCard--;showCard();}}
 
-// ── CALENDAR ───────────────────────────────────────────────
+// ── CALENDAR ─────────────────────────────────────────────
 let calDate=new Date();
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -654,165 +659,454 @@ function renderCalendar(){
     const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const isToday=d===today.getDate()&&m===today.getMonth()&&y===today.getFullYear();
     const evts=S.events.filter(e=>e.date===ds);
-    html+=`<div class="cal-day${isToday?' today':''}"><div class="cal-day-num">${d}</div>${evts.map(e=>`<div class="cal-event-dot ${e.color}">${e.name}</div>`).join('')}</div>`;
+    html+=`<div class="cal-day${isToday?' today':''}"><div class="cal-day-num">${d}</div>${evts.map(e=>`<div class="cal-evt ${e.color}">${e.name}</div>`).join('')}</div>`;
   }
   document.getElementById('cal-grid').innerHTML=html;
   renderEventsList();
-  const td=today;
-  const def=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
-  if(!document.getElementById('evt-date').value)document.getElementById('evt-date').value=def;
+  const td=today;if(!document.getElementById('evt-date').value)document.getElementById('evt-date').value=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
 }
-function addEvent(){
-  const name=document.getElementById('evt-name').value.trim();
-  const date=document.getElementById('evt-date').value;
-  const color=document.getElementById('evt-type').value;
-  if(!name||!date)return toast('Enter name and date!');
-  S.events.push({id:Date.now(),name,date,color});save();
-  document.getElementById('evt-name').value='';
-  renderCalendar();toast('Event added! 📅');
-}
-function renderEventsList(){
-  const el=document.getElementById('events-list');
-  const upcoming=S.events.filter(e=>new Date(e.date)>=new Date()).sort((a,b)=>new Date(a.date)-new Date(b.date));
-  el.innerHTML=upcoming.length?upcoming.map(e=>`<div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);"><div style="width:7px;height:7px;border-radius:50%;background:var(--${e.color});flex-shrink:0;"></div><div style="flex:1;"><div style="font-size:12.5px;font-weight:600;">${e.name}</div><div style="font-size:10px;color:var(--muted);">${new Date(e.date+'T00:00:00').toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric'})}</div></div><button class="btn btn-danger btn-sm" onclick="deleteEvent(${e.id})">×</button></div>`).join(''):'<div style="color:var(--muted);font-size:12px;">No upcoming events.</div>';
-}
+function addEvent(){const name=document.getElementById('evt-name').value.trim();const date=document.getElementById('evt-date').value;const color=document.getElementById('evt-type').value;if(!name||!date)return toast('Enter name and date!');S.events.push({id:Date.now(),name,date,color});save();document.getElementById('evt-name').value='';renderCalendar();toast('Event added! 📅');}
+function renderEventsList(){const upcoming=S.events.filter(e=>new Date(e.date)>=new Date()).sort((a,b)=>new Date(a.date)-new Date(b.date));document.getElementById('events-list').innerHTML=upcoming.length?upcoming.map(e=>`<div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);"><div style="width:7px;height:7px;border-radius:50%;background:var(--${e.color});flex-shrink:0;"></div><div style="flex:1;"><div style="font-size:12.5px;font-weight:600;">${e.name}</div><div style="font-size:10px;color:var(--muted);">${new Date(e.date+'T00:00:00').toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric'})}</div></div><button class="btn btn-danger btn-sm" onclick="deleteEvent(${e.id})">×</button></div>`).join(''):'<div style="color:var(--muted);font-size:12px;">No upcoming events.</div>';}
 function deleteEvent(id){S.events=S.events.filter(e=>e.id!==id);save();renderCalendar();}
 
-// ── TODO ───────────────────────────────────────────────────
+// ── TODO ──────────────────────────────────────────────────
 let todoFilter='all';
-function addTodo(){
-  const text=document.getElementById('todo-input').value.trim();
-  const priority=document.getElementById('todo-priority').value;
-  const subject=document.getElementById('todo-subject').value.trim();
-  if(!text)return toast('Enter a task!');
-  S.todos.push({id:Date.now(),text,priority,subject,done:false});save();
-  document.getElementById('todo-input').value='';document.getElementById('todo-subject').value='';
-  renderTodos();toast('Task added! ✅');
-}
+function addTodo(){const text=document.getElementById('todo-input').value.trim();const priority=document.getElementById('todo-priority').value;const subject=document.getElementById('todo-subject').value.trim();if(!text)return toast('Enter a task!');S.todos.push({id:Date.now(),text,priority,subject,done:false});save();document.getElementById('todo-input').value='';document.getElementById('todo-subject').value='';renderTodos();toast('Task added! ✅');}
 function filterTodos(f,btn){todoFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderTodos();}
-function renderTodos(){
-  let todos=[...S.todos];
-  if(todoFilter==='active')todos=todos.filter(t=>!t.done);
-  else if(todoFilter==='done')todos=todos.filter(t=>t.done);
-  else if(todoFilter==='high')todos=todos.filter(t=>t.priority==='high');
-  todos.sort((a,b)=>({high:0,med:1,low:2}[a.priority]-{high:0,med:1,low:2}[b.priority]));
-  const el=document.getElementById('todo-list');
-  el.innerHTML=todos.length?todos.map(t=>`<div class="todo-item${t.done?' done':''}"><div class="todo-check${t.done?' checked':''}" onclick="toggleTodo(${t.id})">${t.done?'✓':''}</div><div class="priority-dot priority-${t.priority}"></div><div style="flex:1;"><div class="todo-text">${t.text}</div>${t.subject?`<div class="todo-meta">${t.subject}</div>`:''}</div><button class="btn btn-danger btn-sm" onclick="deleteTodo(${t.id})">×</button></div>`).join(''):'<div style="text-align:center;padding:32px;color:var(--muted);">Nothing here! 🎉</div>';
-}
+function renderTodos(){let todos=[...S.todos];if(todoFilter==='active')todos=todos.filter(t=>!t.done);else if(todoFilter==='done')todos=todos.filter(t=>t.done);else if(todoFilter==='high')todos=todos.filter(t=>t.priority==='high');todos.sort((a,b)=>({high:0,med:1,low:2}[a.priority]-{high:0,med:1,low:2}[b.priority]));document.getElementById('todo-list').innerHTML=todos.length?todos.map(t=>`<div class="todo-item${t.done?' done':''}"><div class="todo-check${t.done?' checked':''}" onclick="toggleTodo(${t.id})">${t.done?'✓':''}</div><div class="priority-dot priority-${t.priority}"></div><div style="flex:1;"><div class="todo-text">${t.text}</div>${t.subject?`<div class="todo-meta">${t.subject}</div>`:''}</div><button class="btn btn-danger btn-sm" onclick="deleteTodo(${t.id})">×</button></div>`).join(''):'<div style="text-align:center;padding:32px;color:var(--muted);">Nothing here! 🎉</div>';}
 function toggleTodo(id){const t=S.todos.find(t=>t.id===id);if(t){t.done=!t.done;save();renderTodos();}}
 function deleteTodo(id){S.todos=S.todos.filter(t=>t.id!==id);save();renderTodos();}
 
-// ── TIMER ──────────────────────────────────────────────────
+// ── TIMER ─────────────────────────────────────────────────
 let timerInterval=null,timerRunning=false,timerTotal=25*60,timerLeft=25*60,timerMode='pomodoro',sessionsCompleted=0,pomCount=0;
-const CIRC=2*Math.PI*100;
-function setTimerMode(mode,btn){
-  if(timerRunning)return;
-  timerMode=mode;
-  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-  document.getElementById('custom-time').style.display=mode==='custom'?'block':'none';
-  const mins=mode==='pomodoro'?25:mode==='short'?5:mode==='long'?15:25;
-  if(mode!=='custom'){timerTotal=mins*60;timerLeft=timerTotal;}
-  document.getElementById('timer-mode-label').textContent={pomodoro:'Focus Time',short:'Short Break',long:'Long Break',custom:'Custom'}[mode];
-  updateTimerDisplay();
-}
+const CIRC=2*Math.PI*90;
+function setTimerMode(mode,btn){if(timerRunning)return;timerMode=mode;document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('custom-time').style.display=mode==='custom'?'block':'none';const mins=mode==='pomodoro'?25:mode==='short'?5:mode==='long'?15:25;if(mode!=='custom'){timerTotal=mins*60;timerLeft=timerTotal;}document.getElementById('timer-mode-label').textContent={pomodoro:'Focus Time',short:'Short Break',long:'Long Break',custom:'Custom'}[mode];updateTimerDisplay();}
 function applyCustomTime(){const m=parseInt(document.getElementById('custom-minutes').value)||25;timerTotal=m*60;timerLeft=timerTotal;updateTimerDisplay();}
-function toggleTimer(){
-  if(timerRunning){clearInterval(timerInterval);timerRunning=false;document.getElementById('timer-play-btn').textContent='▶';}
-  else{
-    timerRunning=true;document.getElementById('timer-play-btn').textContent='⏸';
-    timerInterval=setInterval(()=>{
-      timerLeft--;updateTimerDisplay();
-      if(timerLeft<=0){
-        clearInterval(timerInterval);timerRunning=false;document.getElementById('timer-play-btn').textContent='▶';
-        sessionsCompleted++;document.getElementById('sessions-done').textContent=sessionsCompleted;
-        if(timerMode==='pomodoro'){pomCount=(pomCount+1)%4;updatePomDots();}
-        toast(timerMode==='pomodoro'?'🍅 Done! Take a break!':'⏰ Break over! Time to focus!');
-        timerLeft=timerTotal;updateTimerDisplay();
-      }
-    },1000);
-  }
-}
+function toggleTimer(){if(timerRunning){clearInterval(timerInterval);timerRunning=false;document.getElementById('timer-play-btn').textContent='▶';}else{timerRunning=true;document.getElementById('timer-play-btn').textContent='⏸';timerInterval=setInterval(()=>{timerLeft--;updateTimerDisplay();if(timerLeft<=0){clearInterval(timerInterval);timerRunning=false;document.getElementById('timer-play-btn').textContent='▶';sessionsCompleted++;document.getElementById('sessions-done').textContent=sessionsCompleted;if(timerMode==='pomodoro'){pomCount=(pomCount+1)%4;updatePomDots();}toast(timerMode==='pomodoro'?'🍅 Done! Take a break!':'⏰ Break over! Time to focus!');timerLeft=timerTotal;updateTimerDisplay();}},1000);}}
 function resetTimer(){clearInterval(timerInterval);timerRunning=false;timerLeft=timerTotal;document.getElementById('timer-play-btn').textContent='▶';updateTimerDisplay();}
 function skipTimer(){clearInterval(timerInterval);timerRunning=false;timerLeft=0;document.getElementById('timer-play-btn').textContent='▶';updateTimerDisplay();}
-function updateTimerDisplay(){
-  const m=Math.floor(timerLeft/60),s=timerLeft%60;
-  document.getElementById('timer-display').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-  const offset=CIRC*(1-timerLeft/timerTotal);
-  document.getElementById('timer-ring').style.strokeDashoffset=offset;
-}
+function updateTimerDisplay(){const m=Math.floor(timerLeft/60),s=timerLeft%60;document.getElementById('timer-display').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;document.getElementById('timer-ring').style.strokeDashoffset=CIRC*(1-timerLeft/timerTotal);}
 function updatePomDots(){document.querySelectorAll('.pom-dot').forEach((d,i)=>d.classList.toggle('done',i<pomCount));}
 document.getElementById('timer-ring').style.strokeDasharray=CIRC;
 document.getElementById('timer-ring').style.strokeDashoffset=0;
 
-// ── NOTES ──────────────────────────────────────────────────
+// ── NOTES ─────────────────────────────────────────────────
 let currentNoteId=null;
-function newNote(){
-  const note={id:Date.now(),title:'',body:'',updated:new Date().toLocaleDateString()};
-  S.notes.unshift(note);save();currentNoteId=note.id;renderNotesList();openNote(note.id);
-}
-function renderNotesList(query=''){
-  let notes=S.notes;
-  if(query)notes=notes.filter(n=>n.title.toLowerCase().includes(query.toLowerCase())||n.body.toLowerCase().includes(query.toLowerCase()));
-  const el=document.getElementById('notes-list');
-  el.innerHTML=notes.length?notes.map(n=>`<div class="note-item${n.id===currentNoteId?' active':''}" onclick="openNote(${n.id})"><div class="note-item-title">${n.title||'Untitled Note'}</div><div class="note-item-preview">${n.body.substring(0,40)||'No content...'}</div></div>`).join(''):'<div style="color:var(--muted);font-size:12px;padding:8px;">No notes found.</div>';
-}
+function newNote(){const note={id:Date.now(),title:'',body:'',updated:new Date().toLocaleDateString()};S.notes.unshift(note);save();currentNoteId=note.id;document.getElementById('note-title').value='';document.getElementById('note-body').value='';renderNotesList();}
+function renderNotesList(query=''){let notes=S.notes;if(query)notes=notes.filter(n=>n.title.toLowerCase().includes(query.toLowerCase())||n.body.toLowerCase().includes(query.toLowerCase()));document.getElementById('notes-list').innerHTML=notes.length?notes.map(n=>`<div class="note-item${n.id===currentNoteId?' active':''}" onclick="openNote(${n.id})"><div class="note-item-title">${n.title||'Untitled Note'}</div><div class="note-item-preview">${n.body.substring(0,40)||'No content...'}</div></div>`).join(''):'<div style="color:var(--muted);font-size:12px;padding:8px;">No notes found.</div>';}
 function openNote(id){currentNoteId=id;const note=S.notes.find(n=>n.id===id);if(!note)return;document.getElementById('note-title').value=note.title;document.getElementById('note-body').value=note.body;renderNotesList();}
 function saveNote(){if(!currentNoteId)return;const note=S.notes.find(n=>n.id===currentNoteId);if(!note)return;note.title=document.getElementById('note-title').value;note.body=document.getElementById('note-body').value;note.updated=new Date().toLocaleDateString();save();renderNotesList();toast('Saved! 💾');}
 function deleteNote(){if(!currentNoteId)return;if(!confirm('Delete note?'))return;S.notes=S.notes.filter(n=>n.id!==currentNoteId);currentNoteId=null;document.getElementById('note-title').value='';document.getElementById('note-body').value='';save();renderNotesList();toast('Deleted.');}
 function searchNotes(q){renderNotesList(q);}
-document.getElementById('note-title').addEventListener('input',()=>{if(currentNoteId){const n=S.notes.find(n=>n.id===currentNoteId);if(n){n.title=document.getElementById('note-title').value;save();renderNotesList();}}});
-document.getElementById('note-body').addEventListener('input',()=>{if(currentNoteId){const n=S.notes.find(n=>n.id===currentNoteId);if(n){n.body=document.getElementById('note-body').value;save();}}});
+let noteTimer;
+document.getElementById('note-title').addEventListener('input',()=>{clearTimeout(noteTimer);noteTimer=setTimeout(()=>{if(currentNoteId){const n=S.notes.find(n=>n.id===currentNoteId);if(n){n.title=document.getElementById('note-title').value;save();renderNotesList();}}},1000);});
+document.getElementById('note-body').addEventListener('input',()=>{clearTimeout(noteTimer);noteTimer=setTimeout(()=>{if(currentNoteId){const n=S.notes.find(n=>n.id===currentNoteId);if(n){n.body=document.getElementById('note-body').value;save();}}},1000);});
 
-// ── GRADES ─────────────────────────────────────────────────
-function addGradeRow(){S.grades.push({name:'',score:'',total:'100'});save();renderGrades();}
-function renderGrades(){
-  if(!S.grades.length)S.grades.push({name:'',score:'',total:'100'});
-  document.getElementById('grade-rows').innerHTML=S.grades.map((g,i)=>`<div class="grade-row-item"><input class="input" placeholder="Name" value="${g.name}" oninput="updateGrade(${i},'name',this.value)"><input class="input" type="number" placeholder="Score" value="${g.score}" oninput="updateGrade(${i},'score',this.value)"><input class="input" type="number" placeholder="Total" value="${g.total}" oninput="updateGrade(${i},'total',this.value)"><button class="btn btn-danger btn-sm" onclick="removeGrade(${i})">×</button></div>`).join('');
-  calcGrade();
-}
+// ── GRADES ────────────────────────────────────────────────
+function addGradeRow(){S.grades.push({name:'',score:'',total:'100'});renderGrades();}
+function renderGrades(){if(!S.grades.length)S.grades.push({name:'',score:'',total:'100'});document.getElementById('grade-rows').innerHTML=S.grades.map((g,i)=>`<div class="grade-row-item"><input class="input" placeholder="Name" value="${g.name}" oninput="updateGrade(${i},'name',this.value)"><input class="input" type="number" placeholder="Score" value="${g.score}" oninput="updateGrade(${i},'score',this.value)"><input class="input" type="number" placeholder="Total" value="${g.total}" oninput="updateGrade(${i},'total',this.value)"><button class="btn btn-danger btn-sm" onclick="removeGrade(${i})">×</button></div>`).join('');calcGrade();}
 function updateGrade(i,f,v){S.grades[i][f]=v;save();calcGrade();}
 function removeGrade(i){S.grades.splice(i,1);if(!S.grades.length)S.grades.push({name:'',score:'',total:'100'});save();renderGrades();}
-function calcGrade(){
-  const valid=S.grades.filter(g=>g.score!==''&&g.total!==''&&parseFloat(g.total)>0);
-  if(!valid.length){document.getElementById('grade-result').style.display='none';return;}
-  let sum=0,total=0;valid.forEach(g=>{sum+=parseFloat(g.score);total+=parseFloat(g.total);});
-  const pct=(sum/total)*100;
-  const letter=pct>=93?'A':pct>=90?'A-':pct>=87?'B+':pct>=83?'B':pct>=80?'B-':pct>=77?'C+':pct>=73?'C':pct>=70?'C-':pct>=67?'D+':pct>=60?'D':'F';
-  const color=pct>=80?'var(--correct)':pct>=70?'var(--gold)':'var(--wrong)';
-  document.getElementById('grade-result').style.display='block';
-  document.getElementById('grade-letter').textContent=letter;
-  document.getElementById('grade-letter').style.color=color;
-  document.getElementById('grade-pct').textContent=pct.toFixed(2)+'%';
-  document.getElementById('grade-breakdown').textContent=`Based on ${valid.length} assignment${valid.length!==1?'s':''}`;
+function calcGrade(){const valid=S.grades.filter(g=>g.score!==''&&g.total!==''&&parseFloat(g.total)>0);if(!valid.length){document.getElementById('grade-result').style.display='none';return;}let sum=0,total=0;valid.forEach(g=>{sum+=parseFloat(g.score);total+=parseFloat(g.total);});const pct=(sum/total)*100;const letter=pct>=93?'A':pct>=90?'A-':pct>=87?'B+':pct>=83?'B':pct>=80?'B-':pct>=77?'C+':pct>=73?'C':pct>=70?'C-':pct>=67?'D+':pct>=60?'D':'F';const color=pct>=80?'var(--correct)':pct>=70?'var(--gold)':'var(--wrong)';document.getElementById('grade-result').style.display='block';document.getElementById('grade-letter').textContent=letter;document.getElementById('grade-letter').style.color=color;document.getElementById('grade-pct').textContent=pct.toFixed(2)+'%';document.getElementById('grade-breakdown').textContent=`Based on ${valid.length} assignment${valid.length!==1?'s':''}`;}
+
+// ══════════════════════════════════════════════════════════
+// AP HUB
+// ══════════════════════════════════════════════════════════
+const AP_SUBJECTS = {
+  history:[
+    {name:'AP Human Geography',emoji:'🗺️',color:'#f0a500',desc:'5 units • FRQ + MCQ'},
+    {name:'AP US History',emoji:'🇺🇸',color:'#3b82f6',desc:'9 periods • DBQ + LEQ'},
+    {name:'AP World History',emoji:'🌍',color:'#8b5cf6',desc:'9 units • DBQ + SAQ'},
+    {name:'AP European History',emoji:'🏰',color:'#ec4899',desc:'9 units • DBQ + LEQ'},
+    {name:'AP US Gov & Politics',emoji:'🏛️',color:'#14b8a6',desc:'5 units • FRQ + MCQ'},
+    {name:'AP Comparative Gov',emoji:'⚖️',color:'#f97316',desc:'6 countries • FRQ'},
+    {name:'AP Psychology',emoji:'🧠',color:'#6366f1',desc:'8 units • FRQ + MCQ'},
+    {name:'AP Human Geography',emoji:'🗺️',color:'#f0a500',desc:'5 units • FRQ + MCQ'},
+    {name:'AP Macroeconomics',emoji:'📈',color:'#22c55e',desc:'6 units • FRQ + MCQ'},
+    {name:'AP Microeconomics',emoji:'💹',color:'#ef4444',desc:'6 units • FRQ + MCQ'},
+  ],
+  science:[
+    {name:'AP Biology',emoji:'🧬',color:'#22c55e',desc:'8 units • FRQ + MCQ'},
+    {name:'AP Chemistry',emoji:'⚗️',color:'#3b82f6',desc:'9 units • FRQ + MCQ'},
+    {name:'AP Physics 1',emoji:'⚡',color:'#f97316',desc:'7 units • FRQ + MCQ'},
+    {name:'AP Physics 2',emoji:'🔭',color:'#8b5cf6',desc:'7 units • FRQ + MCQ'},
+    {name:'AP Physics C: Mech',emoji:'🚀',color:'#ec4899',desc:'Calc-based • FRQ'},
+    {name:'AP Physics C: E&M',emoji:'🔌',color:'#14b8a6',desc:'Calc-based • FRQ'},
+    {name:'AP Environmental Sci',emoji:'🌿',color:'#22c55e',desc:'9 units • FRQ + MCQ'},
+  ],
+  math:[
+    {name:'AP Calculus AB',emoji:'∫',color:'#3b82f6',desc:'8 units • FRQ + MCQ'},
+    {name:'AP Calculus BC',emoji:'∑',color:'#8b5cf6',desc:'10 units • FRQ + MCQ'},
+    {name:'AP Statistics',emoji:'📊',color:'#f0a500',desc:'9 units • FRQ + MCQ'},
+    {name:'AP Precalculus',emoji:'📐',color:'#ec4899',desc:'4 units • FRQ + MCQ'},
+    {name:'AP CSP',emoji:'💻',color:'#22c55e',desc:'5 big ideas • Create PT'},
+    {name:'AP CSA',emoji:'☕',color:'#f97316',desc:'Java • FRQ + MCQ'},
+  ],
+  english:[
+    {name:'AP English Lang',emoji:'✍️',color:'#f0a500',desc:'3 FRQ essays • MCQ'},
+    {name:'AP English Lit',emoji:'📖',color:'#8b5cf6',desc:'3 FRQ essays • MCQ'},
+    {name:'AP Art History',emoji:'🎨',color:'#ec4899',desc:'10 units • FRQ + MCQ'},
+    {name:'AP Music Theory',emoji:'🎵',color:'#14b8a6',desc:'Written + Aural exam'},
+  ],
+  language:[
+    {name:'AP Spanish Lang',emoji:'🇪🇸',color:'#f0a500',desc:'6 themes • Speaking + Writing'},
+    {name:'AP Spanish Lit',emoji:'📚',color:'#ec4899',desc:'Literary analysis'},
+    {name:'AP French Lang',emoji:'🇫🇷',color:'#3b82f6',desc:'6 themes • Speaking + Writing'},
+    {name:'AP Chinese Lang',emoji:'🇨🇳',color:'#ef4444',desc:'6 themes • Speaking + Writing'},
+    {name:'AP Japanese Lang',emoji:'🇯🇵',color:'#8b5cf6',desc:'6 themes • Speaking + Writing'},
+    {name:'AP Latin',emoji:'🏛️',color:'#f97316',desc:'Vergil & Caesar • Translation'},
+    {name:'AP German Lang',emoji:'🇩🇪',color:'#22c55e',desc:'6 themes • Speaking + Writing'},
+    {name:'AP Italian Lang',emoji:'🇮🇹',color:'#14b8a6',desc:'6 themes • Speaking + Writing'},
+  ]
+};
+
+// Pre-made questions for each AP subject
+const AP_QUESTIONS = {
+  'AP Human Geography':[
+    {q:'Which of the following BEST defines a cultural landscape?',opts:['The physical terrain of a region before human modification','A natural landscape modified by humans, reflecting their cultural beliefs and values','A map showing the distribution of languages and religions','The study of how climate affects human settlement patterns'],ans:1,exp:'A cultural landscape is a natural landscape that has been modified by humans, reflecting their cultural beliefs and values — including architecture, agriculture, and land-use patterns.'},
+    {q:'The spread of McDonald\'s restaurants adapting their menus to local cultures (e.g., no beef in India) is an example of:',opts:['Relocation diffusion','Contagious diffusion','Hierarchical diffusion','Stimulus diffusion'],ans:3,exp:'Stimulus diffusion occurs when a cultural trait spreads but is altered or modified due to cultural barriers, taboos, or differences. McDonald\'s kept the idea but modified the product.'},
+    {q:'Which stage of the Demographic Transition Model is characterized by HIGH birth rates and FALLING death rates, resulting in rapid population growth?',opts:['Stage 1','Stage 2','Stage 3','Stage 4'],ans:1,exp:'Stage 2 of the DTM features high birth rates combined with falling death rates due to improved sanitation and medicine, causing population to explode. Example: Sub-Saharan Africa.'},
+    {q:'Chinatown neighborhoods in major cities are an example of:',opts:['Placelessness','Ethnic enclaves','Sequent occupancy','Postmodern architecture'],ans:1,exp:'Ethnic enclaves are areas where people of the same ethnicity cluster together, typically in major cities. They form to maintain cultural identity and as a response to discrimination.'},
+    {q:'The Von Thünen Model predicts that which agricultural activity would be located CLOSEST to the market city?',opts:['Grain farming','Ranching and grazing','Dairy and market gardening','Forestry and timber'],ans:2,exp:'Ring 1 (closest to market) contains dairy and market gardening because these products are perishable and need to reach the market quickly. The model assumes a flat plain with one central market.'},
+    {q:'Which of the following is a centrifugal force within a nation?',opts:['A shared national language','A common religion practiced by most citizens','Competing ethnic or religious groups with conflicting interests','A strong national sports team'],ans:2,exp:'Centrifugal forces divide a country and create instability. Competing ethnic or religious groups with conflicting interests is a classic centrifugal force — it pulls people apart.'},
+    {q:'The Burgess Concentric Zone Model differs from the Latin American City Model primarily in that:',opts:['The Burgess model has no CBD','In the Latin American model, wealthy residents live closer to the CBD','In the Burgess model, wealthy residents live closer to the CBD','The Latin American model was developed first'],ans:1,exp:'In the Latin American city model, wealthy residents live CLOSE to the CBD along a commercial spine — the OPPOSITE of Burgess where wealthy live in outer suburbs.'},
+    {q:'A country in Stage 4 of the Demographic Transition Model would MOST likely have:',opts:['High birth rates and high death rates','High birth rates and low death rates','Low birth rates and low death rates','Low birth rates and high death rates'],ans:2,exp:'Stage 4 features low birth rates AND low death rates, resulting in near-zero population growth. This describes most developed countries like the USA, France, and Japan.'},
+    {q:'Rostow\'s Stages of Economic Growth model argues that:',opts:['Developing countries cannot develop due to exploitation by core nations','All countries naturally progress through 5 stages of development','Core countries purposely keep periphery countries underdeveloped','Development is impossible without foreign aid'],ans:1,exp:'Rostow argued all countries can and do develop through 5 stages: Traditional Society → Preconditions → Takeoff → Drive to Maturity → Mass Consumption. Stage 3 (Takeoff) is the critical turning point.'},
+    {q:'Which type of diffusion occurs when cultural traits spread rapidly and widely through close contact between people?',opts:['Relocation diffusion','Hierarchical diffusion','Contagious diffusion','Stimulus diffusion'],ans:2,exp:'Contagious diffusion spreads rapidly and widely through close contact — like a disease spreading from person to person. Viral videos and social media trends are modern examples.'},
+  ],
+  'AP US History':[
+    {q:'The primary purpose of the Articles of Confederation was to:',opts:['Create a strong central government with taxation powers','Establish a loose union of states while preserving state sovereignty','Abolish slavery in the northern states','Create a bicameral legislature to represent both states and population'],ans:1,exp:'The Articles of Confederation intentionally created a weak central government to preserve state sovereignty. Congress could not tax or enforce laws, which led to its eventual replacement by the Constitution.'},
+    {q:'The Missouri Compromise of 1820 primarily addressed the issue of:',opts:['Tariffs on imported British goods','The admission of new states and the expansion of slavery','The rights of Native Americans on the frontier','The regulation of interstate commerce'],ans:1,exp:'The Missouri Compromise admitted Missouri as a slave state and Maine as a free state, and established the 36°30\' line as the boundary for slavery expansion in the Louisiana Territory.'},
+    {q:'The doctrine of Manifest Destiny held that:',opts:['The United States should remain neutral in European conflicts','American expansion across North America was divinely ordained and inevitable','Native Americans should be granted full citizenship rights','The federal government should fund internal improvements'],ans:1,exp:'Manifest Destiny was the 19th-century belief that American expansion across the continent was inevitable and divinely sanctioned. It justified westward expansion and displacement of Native Americans.'},
+    {q:'Which Supreme Court case established the principle of judicial review?',opts:['McCulloch v. Maryland','Marbury v. Madison','Dred Scott v. Sandford','Plessy v. Ferguson'],ans:1,exp:'Marbury v. Madison (1803) established judicial review — the Supreme Court\'s power to declare laws unconstitutional. Chief Justice John Marshall wrote the landmark decision.'},
+    {q:'The Reconstruction Amendments (13th, 14th, 15th) primarily aimed to:',opts:['Punish Southern states for secession','Abolish slavery, grant citizenship, and guarantee voting rights to Black Americans','Restore the Confederate states quickly to the Union','Give the federal government control over Southern economies'],ans:1,exp:'The 13th abolished slavery, the 14th granted citizenship and equal protection, and the 15th prohibited denying voting rights based on race — together they aimed to integrate formerly enslaved people into American society.'},
+    {q:'The Progressive Era (1890s-1920s) was primarily characterized by:',opts:['Laissez-faire economic policies and minimal government regulation','Isolationism and withdrawal from world affairs','Reform movements targeting political corruption, social inequality, and corporate power','Strict immigration restrictions and nativist policies'],ans:2,exp:'The Progressive Era featured reform movements addressing political corruption (direct election of senators), social problems (settlement houses, child labor laws), and corporate power (trust-busting, antitrust legislation).'},
+    {q:'Which event most directly triggered US entry into World War I?',opts:['The assassination of Archduke Franz Ferdinand','Germany\'s resumption of unrestricted submarine warfare and the Zimmermann Telegram','The sinking of the Lusitania','The fall of Russia to the Bolsheviks'],ans:1,exp:'While the Lusitania sinking angered Americans, it was Germany\'s resumption of unrestricted submarine warfare in 1917 combined with the Zimmermann Telegram (proposing a German-Mexican alliance against the US) that triggered US entry into WWI.'},
+    {q:'The New Deal\'s primary goal was to:',opts:['End the Great Depression through deficit spending alone','Address the Great Depression through relief, recovery, and reform programs','Prepare the United States for involvement in World War II','Reduce the size and power of the federal government'],ans:1,exp:'FDR\'s New Deal focused on the "Three Rs": Relief (immediate help for the unemployed), Recovery (economic recovery programs), and Reform (regulations to prevent future depressions). It vastly expanded the federal government\'s role.'},
+    {q:'The policy of containment, developed in the early Cold War, aimed to:',opts:['Militarily defeat the Soviet Union','Prevent the spread of communism beyond its existing borders','Negotiate a permanent peace treaty with the Soviet Union','Isolate the United States from foreign entanglements'],ans:1,exp:'Containment, articulated by diplomat George Kennan, held that the US should prevent Soviet communism from spreading beyond its existing borders through economic, political, and military means. It shaped US foreign policy for decades.'},
+    {q:'Brown v. Board of Education (1954) overturned which previous Supreme Court decision?',opts:['Marbury v. Madison','McCulloch v. Maryland','Plessy v. Ferguson','Korematsu v. United States'],ans:2,exp:'Brown v. Board overturned Plessy v. Ferguson (1896), which had established the "separate but equal" doctrine. Brown declared racial segregation in public schools unconstitutional, rejecting the idea that separate could ever be truly equal.'},
+  ],
+  'AP Biology':[
+    {q:'Which process converts glucose into pyruvate and produces a net gain of 2 ATP molecules?',opts:['Krebs cycle','Oxidative phosphorylation','Glycolysis','Calvin cycle'],ans:2,exp:'Glycolysis is the process that breaks glucose (6 carbons) into two pyruvate molecules (3 carbons each) in the cytoplasm, producing a net gain of 2 ATP and 2 NADH. It is the first stage of cellular respiration.'},
+    {q:'The central dogma of molecular biology describes the flow of genetic information as:',opts:['RNA → DNA → Protein','DNA → RNA → Protein','Protein → DNA → RNA','DNA → Protein → RNA'],ans:1,exp:'The central dogma states that genetic information flows from DNA → RNA (transcription) → Protein (translation). This is the fundamental principle of molecular biology.'},
+    {q:'Natural selection acts on:',opts:['Individual genotypes directly','The phenotype of individual organisms','The entire gene pool simultaneously','Only recessive alleles in the population'],ans:1,exp:'Natural selection acts on phenotypes (observable traits), not directly on genotypes. Organisms with phenotypes better suited to their environment survive and reproduce more, passing on the genes that contribute to those favorable phenotypes.'},
+    {q:'Which of the following would cause allele frequencies to change in a population according to Hardy-Weinberg equilibrium requirements?',opts:['Random mating','A large population size','Natural selection acting on a trait','No gene flow between populations'],ans:2,exp:'Hardy-Weinberg equilibrium requires no natural selection, random mating, large population, no mutation, and no gene flow. Natural selection changes allele frequencies by favoring certain phenotypes, violating H-W equilibrium.'},
+    {q:'Convergent evolution is best illustrated by:',opts:['The similar bone structure of human, bat, and whale forelimbs','Dolphins and sharks having similar streamlined body shapes despite different ancestry','The diversification of Darwin\'s finches on the Galapagos Islands','The relationship between mitochondria and ancient prokaryotes'],ans:1,exp:'Convergent evolution occurs when unrelated organisms independently evolve similar traits due to similar environmental pressures. Dolphins (mammal) and sharks (fish) both evolved streamlined bodies for swimming despite having very different ancestors.'},
+    {q:'The sodium-potassium pump is an example of:',opts:['Passive transport','Facilitated diffusion','Primary active transport','Secondary active transport'],ans:2,exp:'The sodium-potassium pump uses ATP directly to move Na+ out and K+ in against their concentration gradients — this is primary active transport. It maintains the resting membrane potential of neurons and other cells.'},
+    {q:'Which component of the endomembrane system is responsible for modifying, sorting, and packaging proteins?',opts:['Rough endoplasmic reticulum','Smooth endoplasmic reticulum','Golgi apparatus','Lysosomes'],ans:2,exp:'The Golgi apparatus (Golgi complex) receives proteins from the rough ER, modifies them (e.g., adding carbohydrates), sorts them, and packages them into vesicles for transport to their final destinations.'},
+    {q:'A cross between two heterozygous individuals (Aa × Aa) produces what phenotypic ratio?',opts:['1:2:1','3:1','1:1','2:1:1'],ans:1,exp:'A monohybrid cross between two heterozygotes (Aa × Aa) produces offspring in a 3:1 phenotypic ratio — 3 showing the dominant phenotype (AA + Aa) to 1 showing the recessive phenotype (aa).'},
+    {q:'Which molecule serves as the final electron acceptor in aerobic cellular respiration?',opts:['NAD+','CO2','O2','ATP'],ans:2,exp:'Oxygen (O2) is the final electron acceptor in aerobic respiration. At the end of the electron transport chain, electrons combine with oxygen and hydrogen to form water (H2O). This is why we breathe oxygen.'},
+    {q:'The light-dependent reactions of photosynthesis occur in the:',opts:['Stroma of the chloroplast','Thylakoid membranes of the chloroplast','Cytoplasm of the cell','Outer membrane of the chloroplast'],ans:1,exp:'The light-dependent reactions occur in the thylakoid membranes, where chlorophyll absorbs light energy to split water, produce ATP and NADPH, and release oxygen. The light-independent reactions (Calvin cycle) occur in the stroma.'},
+  ],
+  'AP Psychology':[
+    {q:'Classical conditioning was first demonstrated by:',opts:['B.F. Skinner','Sigmund Freud','Ivan Pavlov','John Watson'],ans:2,exp:'Ivan Pavlov discovered classical conditioning through his famous experiments with dogs, bells, and salivation. He showed that a neutral stimulus (bell) could come to elicit a conditioned response (salivation) after repeated pairing with an unconditioned stimulus (food).'},
+    {q:'In Erikson\'s stages of psychosocial development, the conflict faced during adolescence is:',opts:['Trust vs. Mistrust','Industry vs. Inferiority','Identity vs. Role Confusion','Intimacy vs. Isolation'],ans:2,exp:'During adolescence (ages 12-18), Erikson\'s stage is Identity vs. Role Confusion. Teenagers explore who they are and develop a sense of personal identity. Successfully resolving this leads to a strong sense of self.'},
+    {q:'The bystander effect refers to the phenomenon where:',opts:['People are more likely to help when alone than in a group','Groups make riskier decisions than individuals','People conform to group norms even when they know they\'re wrong','Individuals are more creative when working alone'],ans:0,exp:'The bystander effect (studied by Latané and Darley after the Kitty Genovese case) is the finding that people are LESS likely to offer help when others are present. This is due to diffusion of responsibility and pluralistic ignorance.'},
+    {q:'Which part of the brain is primarily associated with emotional processing and the fear response?',opts:['Hippocampus','Amygdala','Prefrontal cortex','Cerebellum'],ans:1,exp:'The amygdala is the brain\'s emotional center, particularly important for processing fear, anger, and threat detection. It triggers the fight-or-flight response and plays a key role in forming emotional memories.'},
+    {q:'According to Maslow\'s hierarchy of needs, which need must be satisfied FIRST?',opts:['Safety needs','Esteem needs','Physiological needs','Belonging needs'],ans:2,exp:'Maslow\'s hierarchy places physiological needs (food, water, shelter, sleep) at the base — these must be satisfied first before higher-level needs like safety, belonging, esteem, and self-actualization can be pursued.'},
+    {q:'The just-world hypothesis suggests that people:',opts:['Believe that good actions always lead to positive outcomes','Tend to believe that people get what they deserve','Attribute others\' behavior to situational factors','Overestimate the likelihood of negative events'],ans:1,exp:'The just-world hypothesis is the belief that people get what they deserve and deserve what they get. This leads to victim blaming — if bad things happened to someone, they must have done something to deserve it.'},
+    {q:'Operant conditioning differs from classical conditioning in that operant conditioning:',opts:['Involves involuntary, reflexive behaviors','Associates two stimuli together','Links voluntary behavior to consequences','Was developed by Pavlov'],ans:2,exp:'Operant conditioning (Skinner) involves voluntary behaviors that are strengthened or weakened by their consequences (reinforcement or punishment). Classical conditioning (Pavlov) involves involuntary reflexive responses to stimuli.'},
+    {q:'Which of the following is an example of the confirmation bias?',opts:['Remembering information that confirms existing beliefs while ignoring contradictory evidence','Overestimating how many people share your opinions','Judging the likelihood of events based on how easily examples come to mind','Anchoring judgments to the first piece of information received'],ans:0,exp:'Confirmation bias is the tendency to search for, interpret, and remember information in a way that confirms one\'s existing beliefs or hypotheses, while giving less consideration to evidence that contradicts it.'},
+    {q:'A neuron fires an action potential when:',opts:['It receives any amount of stimulation','The stimulus reaches the threshold level of depolarization','Myelin sheath insulation is complete','Neurotransmitters bind to receptor sites'],ans:1,exp:'The all-or-nothing principle states that a neuron fires a full action potential only when stimulation reaches its threshold (about -55mV). Below threshold, nothing happens; at or above threshold, the neuron fires completely.'},
+    {q:'The Stanford Prison Experiment demonstrated the power of:',opts:['Cognitive dissonance','Situational factors on human behavior','Genetic influences on personality','Classical conditioning in real-world settings'],ans:1,exp:'Zimbardo\'s Stanford Prison Experiment showed how powerfully situational factors (roles and context) can override individual personality. Normal college students quickly adopted abusive guard behaviors or submissive prisoner behaviors based on their assigned roles.'},
+  ],
+  'AP Calculus AB':[
+    {q:'What is the derivative of f(x) = x³ + 5x² - 2x + 7?',opts:['3x² + 10x - 2','3x² + 5x - 2','x² + 10x - 2','3x³ + 10x - 2'],ans:0,exp:'Using the power rule: d/dx(xⁿ) = nxⁿ⁻¹. So d/dx(x³) = 3x², d/dx(5x²) = 10x, d/dx(-2x) = -2, d/dx(7) = 0. Combined: f\'(x) = 3x² + 10x - 2.'},
+    {q:'The limit lim(x→0) [sin(x)/x] equals:',opts:['0','∞','1','undefined'],ans:2,exp:'This is one of the most important limits in calculus: lim(x→0) [sin(x)/x] = 1. This can be proven geometrically using the squeeze theorem and is fundamental to finding derivatives of trigonometric functions.'},
+    {q:'Which of the following represents the Fundamental Theorem of Calculus?',opts:['The derivative of an integral is the original function','The integral of a sum equals the sum of integrals','Every continuous function has an antiderivative','Integration by parts formula'],ans:0,exp:'The Fundamental Theorem of Calculus states: if F(x) = ∫[a to x] f(t)dt, then F\'(x) = f(x). This means differentiation and integration are inverse operations, connecting the two main branches of calculus.'},
+    {q:'At a critical point where f\'(x) = 0, a function has a local minimum if:',opts:['f\'\'(x) < 0','f\'\'(x) > 0','f\'\'(x) = 0','f(x) > 0'],ans:1,exp:'The Second Derivative Test: if f\'(c) = 0 and f\'\'(c) > 0, then f has a local minimum at x = c (the curve is concave up). If f\'\'(c) < 0, there is a local maximum (concave down).'},
+    {q:'What is ∫(2x + 3)dx?',opts:['2x² + 3x','x² + 3x + C','2x² + 3x + C','x² + 3 + C'],ans:1,exp:'Using the power rule for integration: ∫xⁿdx = xⁿ⁺¹/(n+1) + C. So ∫2x dx = x² and ∫3 dx = 3x. Combined: x² + 3x + C. Always add the constant of integration C for indefinite integrals.'},
+    {q:'The chain rule states that if y = f(g(x)), then dy/dx equals:',opts:['f\'(x) · g\'(x)','f\'(g(x)) · g\'(x)','f(g\'(x))','f\'(g(x)) + g\'(x)'],ans:1,exp:'The chain rule: if y = f(g(x)), then dy/dx = f\'(g(x)) · g\'(x). In words: the derivative of the outer function (evaluated at the inner function) times the derivative of the inner function.'},
+    {q:'A function is concave down on an interval when:',opts:['f\'(x) > 0','f\'(x) < 0','f\'\'(x) > 0','f\'\'(x) < 0'],ans:3,exp:'A function is concave down when its second derivative f\'\'(x) < 0. Graphically, concave down means the curve bends downward like an upside-down bowl. Concave up means f\'\'(x) > 0 (bends upward like a bowl).'},
+    {q:'The Mean Value Theorem guarantees that if f is continuous on [a,b] and differentiable on (a,b), then there exists c in (a,b) such that:',opts:['f\'(c) = 0','f\'(c) = [f(b) - f(a)]/(b - a)','f(c) = [f(a) + f(b)]/2','f\'\'(c) = 0'],ans:1,exp:'The MVT states there must be at least one point c where the instantaneous rate of change (derivative) equals the average rate of change over the interval. Geometrically, the tangent line at c is parallel to the secant line from a to b.'},
+    {q:'∫[0 to 2] x² dx equals:',opts:['4','8/3','4/3','2'],ans:1,exp:'Using the power rule: ∫x² dx = x³/3. Evaluating from 0 to 2: [2³/3] - [0³/3] = 8/3 - 0 = 8/3. The definite integral gives the exact area under the curve f(x) = x² from x=0 to x=2.'},
+    {q:'Which of the following rules is used to differentiate a product of two functions?',opts:['Chain rule: f\'(g(x))·g\'(x)','Quotient rule: [g·f\' - f·g\']/g²','Product rule: f\'·g + f·g\'','Power rule: nxⁿ⁻¹'],ans:2,exp:'The product rule: if h(x) = f(x)·g(x), then h\'(x) = f\'(x)·g(x) + f(x)·g\'(x). A useful memory device: "the derivative of the first times the second, plus the first times the derivative of the second."'},
+  ],
+  'AP English Lang':[
+    {q:'Ethos, as a rhetorical appeal, primarily attempts to persuade an audience by:',opts:['Appealing to their emotions and feelings','Establishing the speaker\'s credibility and trustworthiness','Using logical arguments and evidence','Appealing to widely held values and beliefs'],ans:1,exp:'Ethos (from the Greek for "character") is the rhetorical appeal to the speaker\'s credibility, authority, and trustworthiness. Speakers establish ethos by demonstrating expertise, citing credentials, or appearing fair and balanced.'},
+    {q:'An author who writes "The wind screamed through the empty streets" is using:',opts:['Simile','Metaphor','Personification','Hyperbole'],ans:2,exp:'Personification attributes human qualities or actions to non-human things. "The wind screamed" gives the wind a human action (screaming), making this personification. A simile uses "like" or "as"; a metaphor directly equates two things.'},
+    {q:'In the AP Language exam, the synthesis essay requires students to:',opts:['Analyze the rhetorical strategies in a single text','Write a narrative essay about a personal experience','Develop an argument that incorporates evidence from multiple provided sources','Summarize the main arguments of multiple texts'],ans:2,exp:'The synthesis essay (FRQ 1) asks students to develop their own argument on a topic and support it by synthesizing evidence from at least 3 of the 6-7 provided sources. Students must cite sources and integrate them, not just summarize them.'},
+    {q:'Anaphora is a rhetorical device that involves:',opts:['Repeating the same word or phrase at the beginning of successive clauses','Ending successive clauses with the same word','Addressing an absent person or abstract concept','Using understatement to create ironic effect'],ans:0,exp:'Anaphora is the repetition of a word or phrase at the beginning of successive clauses or sentences. MLK\'s "I have a dream..." speech is the classic example, using repetition to build emotional intensity and rhythm.'},
+    {q:'The rhetorical situation includes which of the following components?',opts:['Speaker, audience, and purpose','Author, text, and reader','Introduction, body, and conclusion','Claim, evidence, and warrant'],ans:0,exp:'The rhetorical situation (SOAPS or SOAPSTone) includes Speaker, Occasion, Audience, Purpose, Subject, and Tone. Understanding the rhetorical situation is fundamental to analyzing how and why a text communicates the way it does.'},
+    {q:'A writer who deliberately understates a situation for ironic effect is using:',opts:['Hyperbole','Litotes or understatement','Euphemism','Paradox'],ans:1,exp:'Litotes is deliberate understatement, often using double negatives ("not bad" meaning "good") or minimizing serious matters for ironic or humorous effect. Saying "it was a minor setback" after a complete disaster is understatement.'},
+    {q:'The purpose of a counterargument in a persuasive essay is to:',opts:['Weaken the writer\'s main argument','Show that the writer has only considered one perspective','Acknowledge opposing views and then refute them to strengthen the argument','Provide additional evidence supporting the thesis'],ans:2,exp:'Including a counterargument strengthens persuasive writing by showing the writer has considered opposing views. By acknowledging and then refuting the counterargument, writers demonstrate intellectual honesty and make their own argument more credible.'},
+    {q:'Logos, as a rhetorical appeal, primarily relies on:',opts:['The speaker\'s character and reputation','Emotional appeals to the audience','Logic, evidence, statistics, and reasoned arguments','Appeals to tradition and shared cultural values'],ans:2,exp:'Logos (Greek for "word" or "reason") appeals to the audience\'s rationality through logical arguments, statistics, data, expert testimony, and reasoned analysis. It is the appeal to logic and evidence.'},
+  ],
+  'AP Statistics':[
+    {q:'A histogram is left-skewed. Which statement BEST describes the relationship between mean and median?',opts:['Mean > Median','Mean < Median','Mean = Median','Cannot be determined'],ans:1,exp:'In a left-skewed (negatively skewed) distribution, the tail extends to the left (lower values). The mean is pulled toward the tail, making it LESS than the median. Remember: mean follows the tail. Left skew → mean < median.'},
+    {q:'The standard deviation measures:',opts:['The middle value in a data set','The most frequently occurring value','The average distance from the mean','The difference between the maximum and minimum values'],ans:2,exp:'Standard deviation measures the average distance (spread) of data points from the mean. A larger standard deviation means more variability; a smaller one means data is clustered closely around the mean.'},
+    {q:'A p-value of 0.03 with a significance level of α = 0.05 means you should:',opts:['Fail to reject the null hypothesis','Reject the null hypothesis','Accept the alternative hypothesis as proven','Conclude the results are practically significant'],ans:1,exp:'Since p-value (0.03) < α (0.05), we REJECT the null hypothesis. The p-value is the probability of getting results at least as extreme as observed, assuming H₀ is true. Low p-value = evidence against H₀.'},
+    {q:'Which of the following is a parameter (not a statistic)?',opts:['Sample mean (x̄)','Sample standard deviation (s)','Population proportion (p)','Sample proportion (p̂)'],ans:2,exp:'A parameter describes a population (fixed but usually unknown); a statistic describes a sample (varies from sample to sample). Population proportion (p) is a parameter. Sample mean (x̄), sample SD (s), and sample proportion (p̂) are statistics.'},
+    {q:'In a Normal distribution, approximately what percentage of data falls within 2 standard deviations of the mean?',opts:['68%','90%','95%','99.7%'],ans:2,exp:'The Empirical Rule (68-95-99.7 Rule): 68% of data falls within 1 SD, 95% within 2 SDs, and 99.7% within 3 SDs of the mean. For AP Statistics, 95% within 2 standard deviations is a critical number to know.'},
+    {q:'Which of the following best describes a Type I error?',opts:['Failing to reject a false null hypothesis','Rejecting a true null hypothesis','Accepting a false alternative hypothesis','Failing to collect enough data'],ans:1,exp:'Type I error (false positive) = rejecting the null hypothesis when it is actually TRUE. The probability of a Type I error equals the significance level (α). Type II error = failing to reject a false null hypothesis.'},
+    {q:'Correlation coefficient r = -0.92 indicates:',opts:['A weak negative linear relationship','A strong positive linear relationship','A strong negative linear relationship','No linear relationship'],ans:2,exp:'The correlation coefficient r ranges from -1 to 1. Values close to ±1 indicate strong relationships; close to 0 indicates weak. r = -0.92 is close to -1, indicating a STRONG NEGATIVE linear relationship.'},
+    {q:'Which sampling method would BEST eliminate bias when studying student opinions at a school?',opts:['Voluntary response sample','Convenience sample','Simple random sample','Systematic sample from an alphabetical list'],ans:2,exp:'A simple random sample (SRS) gives every individual an equal probability of being selected, eliminating bias. Voluntary response and convenience samples are prone to bias because certain groups are overrepresented.'},
+  ],
+  'AP Chemistry':[
+    {q:'Which quantum number describes the shape of an atomic orbital?',opts:['Principal quantum number (n)','Azimuthal (angular momentum) quantum number (l)','Magnetic quantum number (mₗ)','Spin quantum number (mₛ)'],ans:1,exp:'The azimuthal quantum number (l) describes the shape of the orbital: l=0 is s (spherical), l=1 is p (dumbbell), l=2 is d (cloverleaf), l=3 is f. The principal quantum number (n) describes the energy level/size.'},
+    {q:'For the reaction 2H₂ + O₂ → 2H₂O, if the rate of consumption of H₂ is 0.4 mol/L·s, what is the rate of production of H₂O?',opts:['0.2 mol/L·s','0.4 mol/L·s','0.8 mol/L·s','1.2 mol/L·s'],ans:1,exp:'The stoichiometric ratio of H₂ to H₂O is 2:2 = 1:1. If H₂ is consumed at 0.4 mol/L·s, then H₂O is produced at the same rate: 0.4 mol/L·s.'},
+    {q:'Le Chatelier\'s Principle states that when a system at equilibrium is disturbed, it will:',opts:['Shift to increase the concentration of products','Shift to minimize the disturbance and restore equilibrium','Stop the reaction until equilibrium is re-established','Increase the rate of the forward reaction always'],ans:1,exp:'Le Chatelier\'s Principle: when a system at equilibrium is subjected to a stress (change in concentration, pressure, or temperature), it shifts in the direction that partially counteracts the change and establishes a new equilibrium.'},
+    {q:'What is the pH of a solution with [H⁺] = 1.0 × 10⁻⁴ M?',opts:['4','10','-4','0.0001'],ans:0,exp:'pH = -log[H⁺] = -log(1.0 × 10⁻⁴) = -(-4) = 4. A pH of 4 indicates an acidic solution (pH < 7 is acidic, pH > 7 is basic, pH = 7 is neutral).'},
+    {q:'Which type of intermolecular force is responsible for water\'s unusually high boiling point?',opts:['London dispersion forces','Dipole-dipole interactions','Hydrogen bonding','Ionic interactions'],ans:2,exp:'Water has an unusually high boiling point (100°C) due to hydrogen bonding — the strongest type of intermolecular force. H-bonds form between the partially positive H and the partially negative O of neighboring water molecules.'},
+    {q:'An exothermic reaction has:',opts:['Products with higher energy than reactants; ΔH > 0','Reactants with higher energy than products; ΔH < 0','Equal energy in reactants and products; ΔH = 0','No change in entropy; ΔS = 0'],ans:1,exp:'In exothermic reactions, energy is RELEASED to the surroundings. Reactants have higher energy than products, so ΔH is negative (ΔH < 0). Examples: combustion, respiration, many acid-base neutralizations.'},
+    {q:'According to the ideal gas law PV = nRT, if the temperature of a gas doubles while pressure remains constant, the volume:',opts:['Doubles','Halves','Stays the same','Quadruples'],ans:0,exp:'From PV = nRT, with P and n constant: V/T = nR/P = constant. This is Charles\'s Law: V₁/T₁ = V₂/T₂. If T doubles, V must double to maintain the ratio. Temperature must be in Kelvin.'},
+    {q:'Electronegativity increases across a period (left to right) because:',opts:['Nuclear charge decreases and atomic radius increases','Nuclear charge increases and atomic radius decreases','More electrons are added to outer shells','Atomic mass increases'],ans:1,exp:'Across a period, nuclear charge (protons) increases while electrons are added to the same shell, increasing the nuclear attraction for bonding electrons and decreasing atomic radius. This combination increases electronegativity.'},
+  ],
+  'AP CSP':[
+    {q:'Which of the following BEST describes the purpose of abstraction in programming?',opts:['Making code run faster','Hiding complexity and unnecessary details to focus on essential features','Increasing the length of code for clarity','Making programs more difficult to understand'],ans:1,exp:'Abstraction simplifies complex systems by hiding unnecessary details. In programming, procedures/functions are abstractions — you can call a function without knowing exactly how it works internally. This reduces complexity.'},
+    {q:'What is the output of: x ← 5; y ← x * 2; x ← y + 1; DISPLAY(x)?',opts:['5','10','11','6'],ans:2,exp:'Step by step: x = 5, y = 5 * 2 = 10, x = 10 + 1 = 11. DISPLAY(x) outputs 11. Variables update sequentially — x was reassigned from 5 to 11.'},
+    {q:'The Internet was designed with the principle that it should:',opts:['Be controlled by a central authority','Be fault-tolerant and continue working even if parts fail','Prioritize speed over security','Allow only government-approved communication'],ans:1,exp:'The Internet uses packet switching and distributed architecture so it continues functioning even if parts of the network fail. No single point of failure can take down the whole network — this redundancy was a key design goal.'},
+    {q:'A REPEAT UNTIL loop runs:',opts:['While the condition is true','Until the condition is true (stops when true)','Exactly n times','Only if the condition is true initially'],ans:1,exp:'REPEAT UNTIL runs the loop body and checks the condition AFTER each iteration. It continues looping WHILE the condition is false and STOPS when the condition becomes true. This is the opposite of REPEAT WHILE.'},
+    {q:'Which of the following is an example of a metadata?',opts:['The text content of an email','The subject line, sender, and timestamp of an email','The email server\'s IP address','The encryption key used to send an email'],ans:1,exp:'Metadata is data about data. The subject line, sender name, timestamp, and recipient of an email are metadata — information ABOUT the email rather than the email\'s actual content.'},
+    {q:'Binary represents data using:',opts:['10 digits (0-9)','Only the digits 0 and 1','Letters of the alphabet','Hexadecimal values'],ans:1,exp:'Binary (base-2) uses only two digits: 0 and 1. All digital data — text, images, audio, video — is ultimately stored and processed as sequences of 0s and 1s (bits).'},
+    {q:'A heuristic algorithm:',opts:['Always finds the optimal solution','Finds an approximate solution efficiently when an exact solution is impractical','Solves problems in polynomial time','Requires exponential time to run'],ans:1,exp:'A heuristic is an approach that finds a "good enough" solution efficiently when finding the perfect solution would take too long. For intractable problems, heuristics trade guaranteed optimality for practical speed.'},
+    {q:'The "Create Performance Task" requires students to develop:',opts:['A hardware device','A program that includes a list, a procedure, and an algorithm','An essay about computing impacts','A database management system'],ans:1,exp:'The CPT requires creating a program artifact that includes: a list (data structure), a student-developed procedure with a parameter, an algorithm with sequencing/selection/iteration, and written responses explaining the program.'},
+  ],
+};
+
+// Fill in default questions for subjects without specific questions
+const DEFAULT_QUESTIONS = [
+  {q:'This subject is coming soon! For now, use Claude.ai to generate custom practice questions for this AP exam.',opts:['Sounds good!','Will do!','Got it!','Thanks!'],ans:0,exp:'Head to Claude.ai and ask: "Give me 10 AP-style multiple choice questions for [subject name]" — you\'ll get expert questions instantly!'},
+];
+
+function getQuestionsForSubject(name) {
+  return AP_QUESTIONS[name] || DEFAULT_QUESTIONS;
 }
 
-// ── PWA INSTALL ────────────────────────────────────────────
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault();deferredPrompt=e;
-  document.getElementById('install-banner').style.display='flex';
-});
-async function installApp(){
-  if(!deferredPrompt)return;
-  deferredPrompt.prompt();
-  const{outcome}=await deferredPrompt.userChoice;
-  if(outcome==='accepted')toast('StudyOS installed! 🎉');
-  deferredPrompt=null;
-  document.getElementById('install-banner').style.display='none';
-}
-window.addEventListener('appinstalled',()=>{document.getElementById('install-banner').style.display='none';toast('StudyOS installed! 🎉');});
-
-// ── SERVICE WORKER ─────────────────────────────────────────
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('sw.js').then(()=>console.log('SW registered')).catch(e=>console.log('SW error:',e));
+// ── AP HUB RENDERING ──────────────────────────────────────
+function renderAPHub() {
+  document.getElementById('ai-upgrade-box').style.display = AI_ENABLED ? 'none' : 'block';
+  const categories = {
+    'grid-history': AP_SUBJECTS.history,
+    'grid-science': AP_SUBJECTS.science,
+    'grid-math': AP_SUBJECTS.math,
+    'grid-english': AP_SUBJECTS.english,
+    'grid-language': AP_SUBJECTS.language,
+  };
+  Object.entries(categories).forEach(([gridId, subjects]) => {
+    const grid = document.getElementById(gridId);
+    // Remove duplicates by name
+    const unique = subjects.filter((s,i,a) => a.findIndex(x=>x.name===s.name)===i);
+    grid.innerHTML = unique.map((s,i) => `
+      <div class="ap-subject-card" onclick="openAPSubject('${s.name.replace(/'/g,"\\'")}')" style="--accent:${s.color}">
+        <div class="ap-subject-card::before" style="background:${s.color};"></div>
+        <div style="font-size:24px;margin-bottom:8px;">${s.emoji}</div>
+        <div class="ap-subject-name">${s.name}</div>
+        <div class="ap-subject-meta">${s.desc}</div>
+        <div style="display:flex;gap:6px;margin-top:10px;">
+          <button class="btn btn-gold btn-sm" style="flex:1;justify-content:center;" onclick="event.stopPropagation();startAPQuiz('${s.name.replace(/'/g,"\\'")}')">Practice</button>
+          ${AI_ENABLED ? `<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openAPChat('${s.name.replace(/'/g,"\\'")}')">🤖 AI</button>` : ''}
+        </div>
+      </div>
+    `).join('');
   });
 }
 
-// ── INIT ───────────────────────────────────────────────────
+// ── AP QUIZ ───────────────────────────────────────────────
+let currentAPSubject = '';
+let apQuestions = [];
+let apCurrent = 0;
+let apScore = 0;
+let apAnswered = [];
+let apUserAnswers = [];
+
+function openAPSubject(name) { startAPQuiz(name); }
+
+function startAPQuiz(name) {
+  currentAPSubject = name;
+  const allQ = getQuestionsForSubject(name);
+  // Shuffle and take up to 10
+  apQuestions = [...allQ].sort(()=>Math.random()-.5).slice(0,Math.min(10,allQ.length));
+  apCurrent = 0; apScore = 0;
+  apAnswered = new Array(apQuestions.length).fill(false);
+  apUserAnswers = new Array(apQuestions.length).fill(null);
+  document.getElementById('ap-home').style.display = 'none';
+  document.getElementById('ap-quiz-view').style.display = 'block';
+  document.getElementById('ap-results-view').style.display = 'none';
+  document.getElementById('ap-chat-view').style.display = 'none';
+  document.getElementById('ap-quiz-title').textContent = name;
+  document.getElementById('ap-quiz-subtitle').textContent = `${apQuestions.length} questions • AP-style MCQ`;
+  buildAPQuestion(0);
+  updateAPProgress();
+}
+
+function newAPQuiz() { startAPQuiz(currentAPSubject); }
+
+function buildAPQuestion(idx) {
+  const container = document.getElementById('ap-questions-container');
+  container.innerHTML = '';
+  const q = apQuestions[idx];
+  const letters = ['A','B','C','D','E'];
+  const card = document.createElement('div');
+  card.className = 'ap-q-card';
+  card.innerHTML = `
+    <div class="ap-q-num">Question ${idx+1}</div>
+    <div class="ap-q-text">${q.q}</div>
+    <div class="ap-options">
+      ${q.opts.map((opt,i)=>`
+        <button class="ap-option" data-i="${i}" onclick="selectAPAnswer(${idx},${i})">
+          <span class="ap-opt-letter">${letters[i]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('')}
+    </div>
+    <div class="ap-explanation" id="ap-exp-${idx}">${q.exp}</div>
+  `;
+  container.appendChild(card);
+  if (apAnswered[idx]) {
+    const btns = card.querySelectorAll('.ap-option');
+    btns.forEach(b=>b.disabled=true);
+    const ua = apUserAnswers[idx];
+    btns[ua].classList.add(ua===q.ans?'correct':'wrong');
+    if(ua!==q.ans) btns[q.ans].classList.add('correct');
+    document.getElementById(`ap-exp-${idx}`).classList.add('show');
+    document.getElementById('ap-next-btn').disabled = false;
+  } else {
+    document.getElementById('ap-next-btn').disabled = true;
+  }
+  document.getElementById('ap-prev-btn').style.opacity = idx===0?'0.3':'1';
+  document.getElementById('ap-prev-btn').disabled = idx===0;
+  const isLast = idx === apQuestions.length - 1;
+  document.getElementById('ap-next-btn').textContent = isLast && apAnswered[idx] ? 'See Results →' : 'Next →';
+}
+
+function selectAPAnswer(qIdx, optIdx) {
+  if (apAnswered[qIdx]) return;
+  apAnswered[qIdx] = true;
+  apUserAnswers[qIdx] = optIdx;
+  const q = apQuestions[qIdx];
+  const card = document.querySelector('.ap-q-card');
+  const btns = card.querySelectorAll('.ap-option');
+  btns.forEach(b=>b.disabled=true);
+  btns[optIdx].classList.add(optIdx===q.ans?'correct':'wrong');
+  if(optIdx!==q.ans) btns[q.ans].classList.add('correct');
+  document.getElementById(`ap-exp-${qIdx}`).classList.add('show');
+  document.getElementById('ap-next-btn').disabled = false;
+  if(optIdx===q.ans) apScore++;
+  document.getElementById('ap-score-live').textContent = `Score: ${apScore}`;
+  const isLast = qIdx === apQuestions.length - 1;
+  if (isLast) document.getElementById('ap-next-btn').textContent = 'See Results →';
+}
+
+function apNavigate(dir) {
+  const newIdx = apCurrent + dir;
+  if (newIdx < 0) return;
+  if (newIdx >= apQuestions.length) { showAPResults(); return; }
+  apCurrent = newIdx;
+  buildAPQuestion(apCurrent);
+  updateAPProgress();
+}
+
+function updateAPProgress() {
+  const pct = (apCurrent / apQuestions.length) * 100;
+  document.getElementById('ap-progress-fill').style.width = pct + '%';
+  document.getElementById('ap-q-counter').textContent = `Question ${apCurrent+1} of ${apQuestions.length}`;
+}
+
+function showAPResults() {
+  document.getElementById('ap-quiz-view').style.display = 'none';
+  document.getElementById('ap-results-view').style.display = 'block';
+  const pct = Math.round((apScore/apQuestions.length)*100);
+  const letter = pct>=93?'A':pct>=90?'A-':pct>=87?'B+':pct>=83?'B':pct>=80?'B-':pct>=77?'C+':pct>=73?'C':pct>=70?'C-':pct>=67?'D+':pct>=60?'D':'F';
+  const color = pct>=80?'var(--correct)':pct>=70?'var(--gold)':'var(--wrong)';
+  document.getElementById('ap-final-score').textContent = `${apScore}/${apQuestions.length}`;
+  document.getElementById('ap-final-score').style.color = color;
+  document.getElementById('ap-final-pct').textContent = `${pct}% — ${letter}`;
+  document.getElementById('ap-final-breakdown').textContent = pct >= 70 ? '🎉 Great work! Keep it up!' : '📚 Keep studying — you\'ve got this!';
+}
+
+function exitAPQuiz() {
+  document.getElementById('ap-home').style.display = 'block';
+  document.getElementById('ap-quiz-view').style.display = 'none';
+  document.getElementById('ap-results-view').style.display = 'none';
+  document.getElementById('ap-chat-view').style.display = 'none';
+  renderAPHub();
+}
+
+// ── AI CHAT (only works with API key) ────────────────────
+let chatHistory = [];
+
+function openAPChat(name) {
+  if (!AI_ENABLED) { toast('Add your API key to enable AI tutor!'); return; }
+  currentAPSubject = name;
+  chatHistory = [];
+  document.getElementById('ap-home').style.display = 'none';
+  document.getElementById('ap-chat-view').style.display = 'block';
+  document.getElementById('ap-chat-title').textContent = name;
+  const area = document.getElementById('ai-chat-area');
+  area.innerHTML = '';
+  addChatMsg('bot', `Hi! I\'m your ${name} AI tutor. I know the full College Board syllabus for this exam. Ask me to explain any concept, generate practice questions, or quiz you on specific units! What would you like to work on?`);
+}
+
+function exitAPChat() {
+  document.getElementById('ap-home').style.display = 'block';
+  document.getElementById('ap-chat-view').style.display = 'none';
+  renderAPHub();
+}
+
+function addChatMsg(role, text) {
+  const area = document.getElementById('ai-chat-area');
+  const div = document.createElement('div');
+  div.className = `ai-msg ${role}`;
+  div.textContent = text;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+}
+
+function addThinking() {
+  const area = document.getElementById('ai-chat-area');
+  const div = document.createElement('div');
+  div.className = 'ai-msg bot';
+  div.id = 'thinking-bubble';
+  div.innerHTML = '<div class="ai-thinking"><span></span><span></span><span></span></div>';
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+}
+
+async function sendAIMessage() {
+  if (!AI_ENABLED) { toast('Add your API key to enable AI!'); return; }
+  const input = document.getElementById('ai-chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+  addChatMsg('user', msg);
+  chatHistory.push({ role: 'user', content: msg });
+  addThinking();
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': ANTHROPIC_API_KEY,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `You are an expert AP ${currentAPSubject} tutor. You know the complete College Board curriculum, exam format, FRQ rubrics, and scoring guidelines for this course. Help the student understand concepts, generate practice questions, explain answers, and prepare for the AP exam. Be encouraging, clear, and focused on what the AP exam actually tests. Keep responses concise and student-friendly.`,
+        messages: chatHistory
+      })
+    });
+    const data = await resp.json();
+    document.getElementById('thinking-bubble')?.remove();
+    const reply = data.content?.[0]?.text || 'Sorry, I had trouble responding. Try again!';
+    chatHistory.push({ role: 'assistant', content: reply });
+    addChatMsg('bot', reply);
+  } catch(e) {
+    document.getElementById('thinking-bubble')?.remove();
+    addChatMsg('bot', 'Connection error. Check your API key and try again.');
+  }
+}
+
+// ── PWA ───────────────────────────────────────────────────
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+// ── INIT ──────────────────────────────────────────────────
 updateDashboard();
 renderCalendar();
 updateTimerDisplay();
+if (!S.grades.length) S.grades.push({name:'',score:'',total:'100'});
 </script>
 </body>
 </html>
