@@ -1,4 +1,4 @@
-const CACHE_NAME = 'studyos-v1';
+const CACHE_NAME = 'notiq-v1';
 const ASSETS = [
   '/',
   '/index.html',
