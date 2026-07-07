@@ -1,6 +1,6 @@
 {
-  "name": "StudyOS — Your Study Hub",
-  "short_name": "StudyOS",
+  "name": "Notiq — Your Study Hub",
+  "short_name": "Notiq",
   "description": "Your complete personal study app with flashcards, calendar, timer, notes and more.",
   "start_url": "/index.html",
   "display": "standalone",
